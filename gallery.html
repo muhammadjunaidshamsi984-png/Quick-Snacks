@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gallery – QuickSnacks | Moments of Joy & Healthy Snacks</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+   :root {
+      --primary: #e63946;
+      --secondary: #2a9d8f;
+      --light-bg: #fdfaf5;
+      --dark: #2d3436;
+      --gray: #636e72;
+      --shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+    
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: black;
+      background: rgb(238, 199, 116);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+    }
+
+    .navbar {
+      transition: all 0.4s ease;
+      background: transparent !important;
+      padding: 1.2rem 0;
+    }
+
+    .navbar.scrolled {
+      background: black !important;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+      padding: 0.9rem 0;
+    }
+
+    .navbar-brand {
+      font-size: 1.9rem;
+      color: white !important;
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 0.9rem;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary) !important;
+      transform: scale(1.08);
+    }
+
+    /* Dropdown improvements */
+    .dropdown-menu {
+      border-radius: 12px;
+      border: none;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+      margin-top: 10px;
+      background: white;
+    }
+
+    .dropdown-item {
+      padding: 10px 20px;
+      transition: all 0.2s;
+    }
+
+    .dropdown-item:hover {
+      background-color: #fdfaf5;
+      color: var(--primary);
+    }
+
+    .dropdown-divider {
+      margin: 6px 0;
+    }
+
+    .hero-gallery {
+      min-height: 70vh;
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+                  url('https://images.unsplash.com/photo-1556911220-b0b895fafb40?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover no-repeat fixed;
+      color: white;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(42,157,143,0.28), rgba(230,57,70,0.22));
+    }
+
+    .hero-gallery h1 {
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 900;
+      text-shadow: 0 8px 25px rgba(0,0,0,0.7);
+    }
+
+    .lead {
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      max-width: 800px;
+      margin: 0 auto 2rem;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+    }
+
+    .btn-explore {
+      background: var(--primary);
+      border: none;
+      padding: 0.9rem 2.5rem;
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      font-weight: 600;
+      border-radius: 50px;
+      box-shadow: 0 10px 30px rgba(230,57,70,0.45);
+    }
+
+    .btn-explore:hover {
+      transform: translateY(-6px) scale(1.05);
+      background: #d00000;
+    }
+
+    .gallery-search {
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .gallery-search input {
+      font-size: clamp(1rem, 3vw, 1.1rem);
+      padding: 0.8rem 1.5rem;
+    }
+
+    .gallery-grid .gallery-col {
+      display: flex;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      width: 100%;
+      background: white;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.2);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.09);
+    }
+
+    .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+      color: white;
+      padding: 1.2rem 1rem 0.8rem;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      font-weight: 500;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .no-matches {
+      text-align: center;
+      font-size: clamp(1.1rem, 4vw, 1.3rem);
+      color: var(--gray);
+      padding: 5rem 1rem;
+      display: none;
+    }
+
+    #galleryModal .modal-content {
+      background: transparent;
+      border: none;
+    }
+
+    #galleryModal .modal-body {
+      padding: 0;
+      text-align: center;
+    }
+
+    #fullImage {
+      max-height: 85vh;
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      object-fit: contain;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #1e272e, #2f3640);
+      color: #dfe6e9;
+      padding: 4rem 0 2rem;
+    }
+
+    footer a:hover { color: var(--primary); }
+
+    @media (max-width: 576px) {
+      .hero-gallery { min-height: 60vh; }
+      .hero-gallery h1 { font-size: 2.8rem; }
+      .gallery-item img { aspect-ratio: 1 / 1; }
+      .caption { padding: 0.8rem 0.8rem 0.6rem; font-size: 0.85rem; }
+    }
+
+    @media (max-width: 768px) {
+      .gallery-search { max-width: 90%; }
+    }
+  </style>
+</head>
+<body>
+
+   <!-- Navbar with Categories Dropdown -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-fork-knife me-2"></i> QuickSnacks
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+
+          <!-- Categories Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="categories.html" id="navbarCategories" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Categories
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarCategories">
+              <li><a class="dropdown-item" href="/healthy-snacks.html">Healthy Snacks</a></li>
+              <li><a class="dropdown-item" href="/kids-snacks.html">Snacks for Kids</a></li>
+              <li><a class="dropdown-item" href="/easy-stomach.html">Easy on Stomach Snacks</a></li>
+              <li><a class="dropdown-item" href="/smothies.html">Smoothies</a></li>
+              <li><a class="dropdown-item" href="/party-snacks.html">Party Snacks</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item fw-bold text-danger" href="categories.html">View All Categories →</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link " href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="wheretobuy.html">Where to Buy</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <form id="searchForm" class="d-flex ms-3 position-relative" role="search">
+          <input id="searchInput" class="form-control me-2 rounded-pill px-4 py-2" type="search" placeholder="Search recipes (banana, oats, chicken...)" aria-label="Search">
+          <button class="btn btn-outline-light rounded-pill px-3" type="submit"><i class="bi bi-search"></i></button>
+
+          <div id="searchSuggestions" class="list-group shadow"></div>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-gallery text-center" data-aos="fade" data-aos-duration="1200">
+    <div class="container">
+      <h1 data-aos="fade-up" data-aos-delay="300">Our Gallery</h1>
+      <p class="lead mb-5" data-aos="fade-up" data-aos-delay="500">
+        Moments of joy — making quick snacks, kids having fun, colorful platters, and refreshing smoothies
+      </p>
+      <a href="#gallery-grid" class="btn btn-explore text-white" data-aos="zoom-in" data-aos-delay="700">
+        View All Moments
+      </a>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="py-5" id="gallery-grid">
+    <div class="container">
+      <h2 class="text-center section-title mb-4" data-aos="fade-up">Beautiful Snack Moments</h2>
+
+      <!-- Filter Input -->
+      <div class="gallery-search mb-5" data-aos="fade-up" data-aos-delay="150">
+        <input type="text" id="galleryFilter" class="form-control form-control-lg rounded-pill px-4 py-3" placeholder="Filter by keyword (smoothie, kids, energy, fruit, celebration...)">
+      </div>
+
+      <!-- No matches message -->
+      <div id="noMatches" class="no-matches" data-aos="fade-up">
+        <i class="bi bi-emoji-frown fs-1 mb-3 d-block"></i>
+        No matching images found.<br>Try a different keyword!
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="row g-4 gallery-grid" id="galleryItems">
+
+        <div class="col-6 col-md-4 col-lg-3 gallery-col" data-aos="zoom-in" data-aos-delay="100" data-caption="Kids enjoying rainbow fruit skewers">
+          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-full="/Images/Kids Snacks.PNG">
+            <img src="/Images/Kids Snacks.PNG" class="img-fluid" alt="Kids enjoying fruits">
+            <div class="caption">Kids enjoying rainbow fruit skewers</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3 gallery-col" data-aos="zoom-in" data-aos-delay="150" data-caption="Fresh smoothie bowl with colorful fruits">
+          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-full="https://images.unsplash.com/photo-1613478223719-2ab802602423?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80">
+            <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" class="img-fluid" alt="Smoothie Bowl">
+            <div class="caption">Fresh smoothie bowl with colorful fruits</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3 gallery-col" data-aos="zoom-in" data-aos-delay="200" data-caption="No-bake energy bites ready for snack time">
+          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-full="/Images/Energy bites.PNG">
+            <img src="/Images/Energy bites.PNG" class="img-fluid" alt="Energy Bites">
+            <div class="caption">No-bake energy bites ready for snack time</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3 gallery-col" data-aos="zoom-in" data-aos-delay="250" data-caption="Colorful healthy snack platter for family">
+          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-full="/Images/Health Platter.PNG">
+            <img src="/Images/Health Platter.PNG" class="img-fluid" alt="Healthy Platter">
+            <div class="caption">Colorful healthy snack platter for family</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3 gallery-col" data-aos="zoom-in" data-aos-delay="300" data-caption="Kids having fun with rainbow fruit skewers">
+          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-full="/Images/RAINBOW.PNG">
+            <img src="/Images/RAINBOW.PNG" class="img-fluid" alt="Rainbow Skewers">
+            <div class="caption">Kids having fun with rainbow fruit skewers</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3 gallery-col" data-aos="zoom-in" data-aos-delay="350" data-caption="Layered yogurt berry parfait – kid favorite">
+          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-full="/Images/YOGURT.PNG">
+            <img src="/Images/YOGURT.PNG" class="img-fluid" alt="Yogurt Parfait">
+            <div class="caption">Layered yogurt berry parfait – kid favorite</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3 gallery-col" data-aos="zoom-in" data-aos-delay="400" data-caption="Green power smoothie – super healthy start">
+          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-full="/Images/GREEN.PNG">
+            <img src="/Images/GREEN.PNG" class="img-fluid" alt="Green Smoothie">
+            <div class="caption">Green power smoothie – super healthy start</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3 gallery-col" data-aos="zoom-in" data-aos-delay="450" data-caption="Berry banana smoothie – refreshing treat">
+          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-full="/Images/BERRY.PNG">
+            <img src="/Images/BERRY.PNG" class="img-fluid" alt="Berry Smoothie">
+            <div class="caption">Berry banana smoothie – refreshing treat</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3 gallery-col" data-aos="zoom-in" data-aos-delay="500" data-caption="Mango peach smoothie – tropical vibe">
+          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-full="/Images/MANGO.PNG">
+            <img src="/Images/MANGO.PNG" class="img-fluid" alt="Mango Smoothie">
+            <div class="caption">Mango peach smoothie – tropical vibe</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3 gallery-col" data-aos="zoom-in" data-aos-delay="550" data-caption="Fun apple nachos for kids party">
+          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-full="/Images/APPLE.PNG">
+            <img src="/Images/APPLE.PNG" class="img-fluid" alt="Apple Nachos">
+            <div class="caption">Fun apple nachos for kids party</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3 gallery-col" data-aos="zoom-in" data-aos-delay="600" data-caption="Banana cinnamon energy balls preparation">
+          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-full="/Images/BANANA ENERGY BALLS.PNG">
+            <img src="/Images/BANANA ENERGY BALLS.PNG" class="img-fluid" alt="Energy Balls">
+            <div class="caption">Banana cinnamon energy balls preparation</div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3 gallery-col" data-aos="zoom-in" data-aos-delay="650" data-caption="Mini veggie pita pizzas – quick kid snack">
+          <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#galleryModal" data-full="/Images/MINI VEGGIE.PNG">
+            <img src="/Images/MINI VEGGIE.PNG" class="img-fluid" alt="Mini Pizzas">
+            <div class="caption">Mini veggie pita pizzas – quick kid snack</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Image Modal -->
+  <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body p-0 text-center">
+          <img id="fullImage" src="" class="img-fluid" alt="Gallery Image" style="max-height:85vh; max-width:100%;">
+        </div>
+        <div class="modal-footer justify-content-center">
+          <button type="button" class="btn btn-outline-light px-5" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer data-aos="fade-up" data-aos-duration="1000">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a href="index.html" class="d-flex align-items-center mb-3 text-white text-decoration-none">
+            <i class="bi bi-fork-knife fs-3 me-2" style="color:var(--primary)"></i>
+            <span class="fs-4 fw-bold">QuickSnacks</span>
+          </a>
+          <p class="text-white-50">Quick, healthy & delicious snacks for busy days, happy kids, and happy tummies.</p>
+        </div>
+
+        <div class="col-lg-2">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+            <li><a href="categories.html" class="text-white-50 text-decoration-none">Categories</a></li>
+            <li><a href="gallery.html" class="text-white-50 text-decoration-none">Gallery</a></li>
+            <li><a href="reviews.html" class="text-white-50 text-decoration-none">Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Newsletter</h5>
+          <p class="text-white-50 mb-3">Get new healthy snack ideas every week.</p>
+          <form>
+            <div class="input-group">
+              <input type="email" class="form-control rounded-pill-start" placeholder="Your email">
+              <button class="btn btn-primary rounded-pill-end px-4" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Contact</h5>
+          <ul class="list-unstyled text-white-50">
+            <li><i class="bi bi-envelope-fill me-2" style="color:var(--primary)"></i> support@quicksnacks.com</li>
+            <li><i class="bi bi-telephone-fill me-2" style="color:var(--primary)"></i> +92 315 2396069</li>
+            <li><i class="bi bi-geo-alt-fill me-2" style="color:var(--primary)"></i> Karachi, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-center mt-5 pt-5 border-top border-secondary">
+        <small>© <span id="currentYear"></span> QuickSnacks — All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    AOS.init({
+      once: true,
+      duration: 800,
+      easing: 'ease-out',
+      offset: 120
+    });
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Navbar scroll
+    window.addEventListener('scroll', () => {
+      document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // Gallery Modal
+    const galleryModal = document.getElementById('galleryModal');
+    galleryModal.addEventListener('show.bs.modal', event => {
+      const item = event.relatedTarget;
+      document.getElementById('fullImage').src = item.getAttribute('data-full');
+    });
+
+    // Gallery Filter
+    const filterInput = document.getElementById('galleryFilter');
+    const galleryItems = document.querySelectorAll('.gallery-col');
+    const noMatches = document.getElementById('noMatches');
+
+    filterInput.addEventListener('input', function () {
+      const searchTerm = this.value.toLowerCase().trim();
+      let visibleCount = 0;
+
+      galleryItems.forEach(item => {
+        const caption = item.getAttribute('data-caption')?.toLowerCase() || '';
+        if (searchTerm === '' || caption.includes(searchTerm)) {
+          item.style.display = 'block';
+          visibleCount++;
+        } else {
+          item.style.display = 'none';
+        }
+      });
+
+      noMatches.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>

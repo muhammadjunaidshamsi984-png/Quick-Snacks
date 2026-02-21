@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Categories – QuickSnacks | Healthy Quick Recipes</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #e63946;
+      --primary-dark: #d00000;
+      --secondary: #2a9d8f;
+      --light-bg: #fdfaf5;
+      --dark: #2d3436;
+      --gray: #636e72;
+      --shadow: 0 12px 40px rgba(0,0,0,0.12);
+      --shadow-hover: 0 16px 48px rgba(230,57,70,0.35);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: black;
+      background: rgb(238, 199, 116);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+    }
+
+    .navbar {
+      transition: all 0.4s ease;
+      background: transparent !important;
+      padding: 1.2rem 0;
+    }
+
+    .navbar.scrolled {
+      background: black !important;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+      padding: 0.9rem 0;
+    }
+
+    .navbar-brand {
+      font-size: 1.9rem;
+      color: white !important;
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 0.9rem;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary) !important;
+      transform: scale(1.08);
+    }
+
+    .dropdown-menu {
+      border-radius: 12px;
+      border: none;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+      margin-top: 10px;
+      background: white;
+    }
+
+    .dropdown-item {
+      padding: 10px 20px;
+      transition: all 0.2s;
+    }
+
+    .dropdown-item:hover {
+      background-color: #fdfaf5;
+      color: var(--primary);
+    }
+
+    .dropdown-divider {
+      margin: 6px 0;
+    }
+
+    .hero-categories {
+      min-height: 80vh;
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+                  url('/Images/categories hero section.avif') center/cover no-repeat fixed;
+      color: white;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(42,157,143,0.28), rgba(230,57,70,0.22));
+    }
+
+    .hero-categories h1 {
+      font-size: 5rem;
+      font-weight: 900;
+      text-shadow: 0 8px 25px rgba(0,0,0,0.7);
+    }
+
+    .hero-categories .lead {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto 2.5rem;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+    }
+
+    .section-title {
+      font-size: 3.2rem;
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.8rem;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 5px;
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    .explore-btn {
+      background: var(--primary);
+      color: white !important;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 8px 25px rgba(230,57,70,0.35);
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .explore-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-6px) scale(1.08);
+      box-shadow: 0 20px 50px rgba(208,0,0,0.45);
+      color: white !important;
+    }
+
+    .explore-btn:active {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(230,57,70,0.3);
+    }
+
+    .recipe-card {
+      border: none;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.45s ease;
+      background: white;
+      cursor: pointer;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-14px);
+      box-shadow: 0 25px 55px rgba(0,0,0,0.18);
+    }
+
+    .recipe-img {
+      height: 240px;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .recipe-card:hover .recipe-img {
+      transform: scale(1.12);
+    }
+
+    #recipeDetailModal .modal-content {
+      border-radius: 16px;
+      border: none;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+
+    #recipeDetailModal .modal-header {
+      background: var(--secondary);
+      color: white;
+      border-radius: 16px 16px 0 0;
+    }
+
+    #modalImage {
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .info-badge {
+      font-size: 0.95rem;
+      padding: 0.5rem 1rem;
+      background: var(--gray);
+      color: white;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #1e272e, #2f3640);
+      color: #dfe6e9;
+      padding: 6rem 0 3rem;
+    }
+
+    footer a:hover { color: var(--primary); }
+
+    @media (max-width: 992px) {
+      .hero-categories h1 { font-size: 3.8rem; }
+      .hero-categories { min-height: 65vh; }
+      .section-title { font-size: 2.6rem; }
+      .explore-btn { padding: 0.7rem 1.6rem; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-fork-knife me-2"></i> QuickSnacks
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="categories.html" id="navbarCategories" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Categories
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarCategories">
+              <li><a class="dropdown-item" href="/healthy-snacks.html">Healthy Snacks</a></li>
+              <li><a class="dropdown-item" href="/kids-snacks.html">Snacks for Kids</a></li>
+              <li><a class="dropdown-item" href="/easy-stomach.html">Easy on Stomach Snacks</a></li>
+              <li><a class="dropdown-item" href="/smothies.html">Smoothies</a></li>
+              <li><a class="dropdown-item" href="/party-snacks.html">Party Snacks</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item fw-bold text-danger" href="categories.html">View All Categories →</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="wheretobuy.html">Where to Buy</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <form id="searchForm" class="d-flex ms-3 position-relative" role="search">
+          <input id="searchInput" class="form-control me-2 rounded-pill px-4 py-2" type="search" placeholder="Search recipes (banana, oats, chicken...)" aria-label="Search">
+          <button class="btn btn-outline-light rounded-pill px-3" type="submit"><i class="bi bi-search"></i></button>
+          <div id="searchSuggestions" class="list-group shadow"></div>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-categories text-center" data-aos="fade" data-aos-duration="1200">
+    <div class="container">
+      <h1 data-aos="fade-up" data-aos-delay="300">Recipe Categories</h1>
+      <p class="lead mb-5" data-aos="fade-up" data-aos-delay="500">
+        Quick, healthy aur tasty snacks ke liye sab se behtareen categories — energy bites, bachon ke mazedaar nashte, pet ke liye halke options aur refreshing smoothies
+      </p>
+    </div>
+  </section>
+
+  <!-- Categories Content -->
+  <section class="py-5">
+    <div class="container">
+
+      <!-- 1. Healthy Snacks -->
+      <div class="mb-5" id="healthy-snacks">
+        <h2 class="text-center section-title" data-aos="fade-up" data-aos-duration="900">Healthy Snacks</h2>
+        <div class="text-center mb-4" data-aos="fade-up" data-aos-delay="200">
+          <a href="/healthy-snacks.html" class="explore-btn">Explore More</a>
+        </div>
+        <p class="text-center lead mb-5" data-aos="fade-up" data-aos-delay="250">
+          Nutritious, energy-boosting bites with whole ingredients — great for adults & active lifestyles.
+        </p>
+        <div class="row g-4">
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="No-Bake Energy Bites"
+                 data-image="/Images/no bake energy.PNG"
+                 data-ingredients="1 cup rolled oats<br>½ cup peanut butter<br>⅓ cup honey<br>½ cup ground flaxseed<br>½ cup dark chocolate chips<br>1 tsp vanilla extract"
+                 data-instructions="1. Mix all ingredients in a large bowl until well combined.<br>2. Place mixture in refrigerator for 20–30 minutes to firm up.<br>3. Roll into 20–24 small balls.<br>4. Store in an airtight container in the fridge for up to 1 week."
+                 data-time="Prep: 10 min | Chill: 30 min | Total: 40 min"
+                 data-serves="Makes 20–24 bites (serves 10–12)"
+                 data-calories="≈ 110 kcal per bite">
+              <img src="/Images/no bake energy.PNG" class="recipe-img" alt="No-Bake Energy Bites">
+              <div class="card-body text-center">
+                <h5>No-Bake Energy Bites</h5>
+                <p class="small text-muted mb-2">Prep: 10 min | ~110 kcal/bite</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="Banana Cinnamon Energy Balls"
+                 data-image="/Images/BANANA ENERGY BALLS.PNG"
+                 data-ingredients="2 ripe bananas (mashed)<br>1½ cups rolled oats<br>½ cup almond or peanut butter<br>2 tsp ground cinnamon<br>2 tbsp honey (optional)"
+                 data-instructions="1. Mash bananas in a bowl.<br>2. Add oats, nut butter, cinnamon and honey (if using).<br>3. Mix thoroughly.<br>4. Roll into 10–12 balls.<br>5. Refrigerate for 20 minutes before eating."
+                 data-time="Prep: 10 min | Chill: 20 min | Total: 30 min"
+                 data-serves="Makes 10–12 balls (serves 5–6)"
+                 data-calories="≈ 120 kcal per ball">
+              <img src="/Images/BANANA ENERGY BALLS.PNG" class="recipe-img" alt="Banana Cinnamon Balls">
+              <div class="card-body text-center">
+                <h5>Banana Cinnamon Energy Balls</h5>
+                <p class="small text-muted mb-2">Prep: 10 min | ~120 kcal</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="Healthy Apple Nachos"
+                 data-image="/Images/APPLE.PNG"
+                 data-ingredients="2 large apples (sliced thinly)<br>¼ cup natural peanut butter (melted)<br>¼ cup granola<br>2 tbsp dried cranberries or fresh berries"
+                 data-instructions="1. Wash and thinly slice apples (use a mandoline if possible).<br>2. Arrange slices on a plate.<br>3. Drizzle melted peanut butter over apples.<br>4. Sprinkle granola and berries on top.<br>5. Serve immediately."
+                 data-time="Prep: 8 min | Total: 8 min"
+                 data-serves="Serves 2"
+                 data-calories="≈ 140 kcal per serving">
+              <img src="/Images/APPLE.PNG" class="recipe-img" alt="Apple Nachos">
+              <div class="card-body text-center">
+                <h5>Healthy Apple Nachos</h5>
+                <p class="small text-muted mb-2">Prep: 8 min | ~140 kcal</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 2. Snacks for Kids -->
+      <div class="mb-5" id="kids-snacks">
+        <h2 class="text-center section-title" data-aos="fade-up" data-aos-duration="900">Snacks for Kids</h2>
+        <div class="text-center mb-4" data-aos="fade-up" data-aos-delay="200">
+          <a href="/kids-snacks.html" class="explore-btn">Explore More</a>
+        </div>
+        <p class="text-center lead mb-5" data-aos="fade-up" data-aos-delay="250">
+          Fun, colorful, kid-approved treats that sneak in nutrition — no fuss eating!
+        </p>
+        <div class="row g-4">
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="Rainbow Fruit Skewers"
+                 data-image="/Images/RAINBOW.PNG"
+                 data-ingredients="Strawberries, oranges, pineapple chunks, green grapes, kiwi slices (quantity as needed)<br>Wooden skewers"
+                 data-instructions="1. Wash and prepare all fruits.<br>2. Cut fruits into bite-size pieces if necessary.<br>3. Thread fruits onto skewers in rainbow order (red → orange → yellow → green → purple).<br>4. Serve fresh."
+                 data-time="Prep: 10 min | Total: 10 min"
+                 data-serves="Serves 4–6 children"
+                 data-calories="≈ 80 kcal per skewer">
+              <img src="/Images/RAINBOW.PNG" class="recipe-img" alt="Rainbow Fruit Skewers">
+              <div class="card-body text-center">
+                <h5>Rainbow Fruit Skewers</h5>
+                <p class="small text-muted mb-2">Prep: 10 min | ~80 kcal</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="Yogurt Berry Parfait"
+                 data-image="/Images/YOGURT.PNG"
+                 data-ingredients="1½ cups Greek yogurt (plain or vanilla)<br>1 cup mixed berries (strawberries, blueberries, raspberries)<br>½ cup granola<br>1–2 tbsp honey (optional)"
+                 data-instructions="1. In clear glasses or jars, add a layer of yogurt.<br>2. Add a layer of berries.<br>3. Sprinkle granola.<br>4. Repeat layers until full.<br>5. Drizzle honey on top if desired.<br>6. Serve immediately or chill."
+                 data-time="Prep: 5 min | Total: 5 min"
+                 data-serves="Serves 2–3"
+                 data-calories="≈ 150–180 kcal per serving">
+              <img src="/Images/YOGURT.PNG" class="recipe-img" alt="Yogurt Berry Parfait">
+              <div class="card-body text-center">
+                <h5>Yogurt Berry Parfait</h5>
+                <p class="small text-muted mb-2">Prep: 5 min | ~150 kcal</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="Mini Veggie Pita Pizzas"
+                 data-image="/Images/MINI VEGGIE.PNG"
+                 data-ingredients="4 whole wheat mini pitas<br>½ cup pizza sauce<br>1 cup shredded mozzarella cheese<br>Assorted veggies (bell peppers, tomatoes, mushrooms, corn, olives)"
+                 data-instructions="1. Preheat oven to 200°C.<br>2. Spread sauce on each pita.<br>3. Sprinkle cheese and top with veggies.<br>4. Bake 8–10 minutes until cheese melts.<br>5. Cut into wedges and serve."
+                 data-time="Prep: 10 min | Cook: 10 min | Total: 20 min"
+                 data-serves="Serves 4"
+                 data-calories="≈ 180 kcal per pita">
+              <img src="/Images/MINI VEGGIE.PNG" class="recipe-img" alt="Mini Veggie Pizzas">
+              <div class="card-body text-center">
+                <h5>Mini Veggie Pita Pizzas</h5>
+                <p class="small text-muted mb-2">Prep: 15 min | ~180 kcal</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 3. Easy on Stomach -->
+      <div class="mb-5" id="easy-stomach">
+        <h2 class="text-center section-title" data-aos="fade-up" data-aos-duration="900">Easy on Stomach Snacks</h2>
+        <div class="text-center mb-4" data-aos="fade-up" data-aos-delay="200">
+          <a href="/easy-stomach.html" class="explore-btn">Explore More</a>
+        </div>
+        <p class="text-center lead mb-5" data-aos="fade-up" data-aos-delay="250">
+          Light, gentle, gut-friendly options — low irritation, high comfort.
+        </p>
+        <div class="row g-4">
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="Banana Rice Porridge"
+                 data-image="/Images/BANANA rICE.PNG"
+                 data-ingredients="1 cup cooked white rice<br>1 large ripe banana (mashed)<br>½ tsp cinnamon<br>½–¾ cup milk or water<br>Pinch of salt (optional)"
+                 data-instructions="1. In a small pot, warm cooked rice with milk/water on low heat.<br>2. Stir in mashed banana and cinnamon.<br>3. Cook for 5–7 minutes, stirring occasionally.<br>4. Serve warm."
+                 data-time="Prep: 5 min | Cook: 10 min | Total: 15 min"
+                 data-serves="Serves 2"
+                 data-calories="≈ 160 kcal per serving">
+              <img src="/Images/BANANA rICE.PNG" class="recipe-img" alt="Banana Rice Porridge">
+              <div class="card-body text-center">
+                <h5>Banana Rice Porridge</h5>
+                <p class="small text-muted mb-2">Prep: 15 min | ~160 kcal</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="Avocado Toast with Banana"
+                 data-image="/Images/BANANA TOAST.PNG"
+                 data-ingredients="2 slices whole grain bread<br>1 ripe avocado<br>1 ripe banana (sliced)<br>Squeeze of lemon juice<br>Salt & black pepper to taste"
+                 data-instructions="1. Toast bread slices.<br>2. Mash avocado with lemon juice, salt and pepper.<br>3. Spread on toast.<br>4. Top with banana slices.<br>5. Optional: sprinkle chia seeds or cinnamon."
+                 data-time="Prep: 5 min | Total: 5 min"
+                 data-serves="Serves 1–2"
+                 data-calories="≈ 220 kcal per serving">
+              <img src="/Images/BANANA TOAST.PNG" class="recipe-img" alt="Avocado Toast">
+              <div class="card-body text-center">
+                <h5>Avocado Toast with Banana</h5>
+                <p class="small text-muted mb-2">Prep: 5 min | ~220 kcal</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="Light Overnight Oats"
+                 data-image="/Images/OAT.PNG"
+                 data-ingredients="½ cup rolled oats<br>¾ cup plain yogurt or milk<br>1 ripe banana (mashed)<br>½ tsp cinnamon<br>1 tsp chia seeds (optional)"
+                 data-instructions="1. In a jar, mix oats, yogurt/milk, mashed banana, cinnamon and chia seeds.<br>2. Stir well.<br>3. Cover and refrigerate overnight (or at least 4 hours).<br>4. Stir before eating, add fruits if desired."
+                 data-time="Prep: 5 min | Chill: 4–8 hours | Total: 5 min active"
+                 data-serves="Serves 1"
+                 data-calories="≈ 180–220 kcal">
+              <img src="/Images/OAT.PNG" class="recipe-img" alt="Overnight Oats">
+              <div class="card-body text-center">
+                <h5>Overnight Oats Light</h5>
+                <p class="small text-muted mb-2">Prep: 5 min + chill | ~180 kcal</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 4. Smoothies -->
+      <div class="mb-5" id="smoothies">
+        <h2 class="text-center section-title" data-aos="fade-up" data-aos-duration="900">Smoothies</h2>
+        <div class="text-center mb-4" data-aos="fade-up" data-aos-delay="200">
+          <a href="/smothies.html" class="explore-btn">Explore More</a>
+        </div>
+        <p class="text-center lead mb-5" data-aos="fade-up" data-aos-delay="250">
+          Refreshing, nutrient-packed drinks — quick to blend & loved by all ages.
+        </p>
+        <div class="row g-4">
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="Berry Banana Smoothie"
+                 data-image="/Images/BERRY.PNG"
+                 data-ingredients="1 cup frozen mixed berries<br>1 ripe banana<br>½ cup Greek yogurt<br>¾ cup milk (dairy or plant-based)<br>1 tsp honey (optional)"
+                 data-instructions="1. Add all ingredients to a blender.<br>2. Blend on high until smooth and creamy.<br>3. Add more milk if too thick.<br>4. Pour into glasses and serve immediately."
+                 data-time="Prep: 5 min | Total: 5 min"
+                 data-serves="Serves 2"
+                 data-calories="≈ 180 kcal per serving">
+              <img src="/Images/BERRY.PNG" class="recipe-img" alt="Berry Smoothie">
+              <div class="card-body text-center">
+                <h5>Berry Banana Smoothie</h5>
+                <p class="small text-muted mb-2">Prep: 5 min | ~180 kcal</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="Green Power Smoothie"
+                 data-image="/Images/GREEN.PNG"
+                 data-ingredients="1 cup fresh spinach<br>1 ripe banana<br>1 cup frozen mango chunks<br>½ cup plain yogurt<br>¾ cup almond milk or water"
+                 data-instructions="1. Add spinach, banana, mango, yogurt and milk to blender.<br>2. Blend until completely smooth.<br>3. Adjust consistency with more liquid if needed.<br>4. Serve chilled."
+                 data-time="Prep: 5 min | Total: 5 min"
+                 data-serves="Serves 1–2"
+                 data-calories="≈ 190 kcal per serving">
+              <img src="/Images/GREEN.PNG" class="recipe-img" alt="Green Power Smoothie">
+              <div class="card-body text-center">
+                <h5>Green Power Smoothie</h5>
+                <p class="small text-muted mb-2">Prep: 5 min | ~190 kcal</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="Mango Peach Smoothie"
+                 data-image="/Images/MANGO.PNG"
+                 data-ingredients="1 cup frozen mango chunks<br>1 cup frozen peach slices<br>½ cup orange juice<br>½ cup plain or vanilla yogurt<br>½ banana (optional)"
+                 data-instructions="1. Add all ingredients to blender.<br>2. Blend on high until smooth.<br>3. Add ice if you want it colder/thicker.<br>4. Pour and enjoy immediately."
+                 data-time="Prep: 5 min | Total: 5 min"
+                 data-serves="Serves 2"
+                 data-calories="≈ 170 kcal per serving">
+              <img src="/Images/MANGO.PNG" class="recipe-img" alt="Mango Peach Smoothie">
+              <div class="card-body text-center">
+                <h5>Mango Peach Smoothie</h5>
+                <p class="small text-muted mb-2">Prep: 5 min | ~170 kcal</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 5. Party Snacks -->
+      <div class="mb-5" id="party-snacks">
+        <h2 class="text-center section-title" data-aos="fade-up" data-aos-duration="900">Party Snacks</h2>
+        <div class="text-center mb-4" data-aos="fade-up" data-aos-delay="200">
+          <a href="/party-snacks.html" class="explore-btn">Explore More</a>
+        </div>
+        <p class="text-center lead mb-5" data-aos="fade-up" data-aos-delay="250">
+          Crowd-pleasing, easy-to-share bites with a healthy twist — perfect for parties, get-togethers, and celebrations.
+        </p>
+        <div class="row g-4">
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="Veggie Loaded Mini Bell Pepper Nachos"
+                 data-image="/Images/PARTY_BELL_PEPPER_NACHOS.PNG"
+                 data-ingredients="8–10 mini bell peppers (halved and seeded)<br>½ cup cooked turkey or chicken mince (seasoned with taco spices)<br>½ cup low-fat shredded cheese<br>¼ cup diced tomatoes<br>2 tbsp Greek yogurt or sour cream<br>Fresh cilantro for garnish"
+                 data-instructions="1. Preheat oven to 200°C (400°F).<br>2. Arrange halved bell peppers on a baking sheet.<br>3. Fill each pepper with seasoned mince and top with cheese.<br>4. Bake for 8–10 minutes until cheese is melted.<br>5. Top with diced tomatoes, a dollop of yogurt/sour cream, and cilantro.<br>6. Serve hot."
+                 data-time="Prep: 10 min | Cook: 10 min | Total: 20 min"
+                 data-serves="Serves 6–8 (as appetizer)"
+                 data-calories="≈ 90–110 kcal per serving">
+              <img src="/Images/Mini Bell Pepper Nachos.PNG" class="recipe-img" alt="Mini Bell Pepper Nachos">
+              <div class="card-body text-center">
+                <h5>Veggie Loaded Mini Bell Pepper Nachos</h5>
+                <p class="small text-muted mb-2">Prep: 10 min | ~100 kcal</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="Greek Yogurt Veggie Dip Platter"
+                 data-image="/Images/PARTY_YOGURT_DIP.PNG"
+                 data-ingredients="2 cups plain Greek yogurt<br>1 packet ranch seasoning (or homemade mix: garlic powder, onion powder, dried dill)<br>Assorted fresh veggies: carrot sticks, cucumber slices, cherry tomatoes, bell pepper strips, broccoli florets<br>Optional: whole grain crackers or pita chips"
+                 data-instructions="1. Mix Greek yogurt with ranch seasoning until smooth.<br>2. Refrigerate for 15–30 minutes to let flavors develop.<br>3. Place dip in a bowl and arrange chopped veggies around it on a large platter.<br>4. Serve chilled — perfect for dipping!"
+                 data-time="Prep: 10 min | Chill: 15 min | Total: 25 min"
+                 data-serves="Serves 8–10"
+                 data-calories="≈ 70 kcal per serving (dip + veggies)">
+              <img src="/Images/Greek Yogurt Veggie Dip Platter.PNG" class="recipe-img" alt="Greek Yogurt Veggie Dip Platter">
+              <div class="card-body text-center">
+                <h5>Greek Yogurt Veggie Dip Platter</h5>
+                <p class="small text-muted mb-2">Prep: 10 min | ~70 kcal</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="recipe-card" data-bs-toggle="modal" data-bs-target="#recipeDetailModal"
+                 data-title="Fruit & Cheese Skewers"
+                 data-image="/Images/PARTY_FRUIT_CHEESE_SKEWERS.PNG"
+                 data-ingredients="Grapes (red & green)<br>Strawberries (halved)<br>Pineapple chunks<br>Cheddar or mozzarella cheese cubes<br>Wooden skewers<br>Optional: fresh mint leaves"
+                 data-instructions="1. Wash fruits and cut cheese into bite-sized cubes.<br>2. Thread fruits and cheese onto skewers, alternating them.<br>3. Add a mint leaf between pieces for extra flavor (optional).<br>4. Arrange on a platter and serve fresh."
+                 data-time="Prep: 12 min | Total: 12 min"
+                 data-serves="Makes 12–15 skewers (serves 6–8)"
+                 data-calories="≈ 100 kcal per 2 skewers">
+              <img src="/Images/Fruit & Cheese Skewers.PNG" class="recipe-img" alt="Fruit & Cheese Skewers">
+              <div class="card-body text-center">
+                <h5>Fruit & Cheese Skewers</h5>
+                <p class="small text-muted mb-2">Prep: 12 min | ~100 kcal</p>
+                <button class="btn btn-sm btn-outline-danger">View Details</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal fade" id="recipeDetailModal" tabindex="-1" aria-labelledby="recipeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title" id="recipeModalLabel"></h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-md-5">
+              <img id="modalImage" class="img-fluid rounded mb-3" alt="Recipe">
+            </div>
+            <div class="col-md-7">
+              <h5>Ingredients</h5>
+              <ul id="modalIngredients" class="list-unstyled mb-4"></ul>
+
+              <h5>Instructions</h5>
+              <ol id="modalInstructions" class="mb-4"></ol>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between flex-wrap gap-2">
+          <div>
+            <span id="modalTime" class="badge bg-secondary info-badge me-2"></span>
+            <span id="modalServes" class="badge bg-secondary info-badge me-2"></span>
+            <span id="modalCalories" class="badge bg-secondary info-badge"></span>
+          </div>
+          <button type="button" class="btn btn-outline-secondary px-4" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer data-aos="fade-up" data-aos-duration="1000">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a href="index.html" class="d-flex align-items-center mb-3 text-white text-decoration-none">
+            <i class="bi bi-fork-knife fs-3 me-2" style="color:var(--primary)"></i>
+            <span class="fs-4 fw-bold">QuickSnacks</span>
+          </a>
+          <p class="text-white-50">Quick, healthy & delicious snacks for busy days, happy kids, and happy tummies.</p>
+        </div>
+
+        <div class="col-lg-2">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+            <li><a href="categories.html" class="text-white-50 text-decoration-none">Categories</a></li>
+            <li><a href="gallery.html" class="text-white-50 text-decoration-none">Gallery</a></li>
+            <li><a href="reviews.html" class="text-white-50 text-decoration-none">Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Newsletter</h5>
+          <p class="text-white-50 mb-3">Get new healthy snack ideas every week.</p>
+          <form>
+            <div class="input-group">
+              <input type="email" class="form-control rounded-pill-start" placeholder="Your email">
+              <button class="btn btn-primary rounded-pill-end px-4" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Contact</h5>
+          <ul class="list-unstyled text-white-50">
+            <li><i class="bi bi-envelope-fill me-2" style="color:var(--primary)"></i> support@quicksnacks.com</li>
+            <li><i class="bi bi-telephone-fill me-2" style="color:var(--primary)"></i> +92 315 2396069</li>
+            <li><i class="bi bi-geo-alt-fill me-2" style="color:var(--primary)"></i> Karachi, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-center mt-5 pt-5 border-top border-secondary">
+        <small>© <span id="currentYear"></span> QuickSnacks — All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    AOS.init({
+      once: true,
+      duration: 800,
+      easing: 'ease-out',
+      offset: 120
+    });
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    const detailModal = document.getElementById('recipeDetailModal');
+    detailModal.addEventListener('show.bs.modal', event => {
+      const card = event.relatedTarget;
+      document.getElementById('recipeModalLabel').textContent = card.getAttribute('data-title');
+      document.getElementById('modalImage').src = card.getAttribute('data-image');
+
+      const ingHTML = '<li>' + card.getAttribute('data-ingredients').replace(/<br>/g, '</li><li>') + '</li>';
+      document.getElementById('modalIngredients').innerHTML = ingHTML;
+
+      const instHTML = '<li>' + card.getAttribute('data-instructions').replace(/<br>/g, '</li><li>') + '</li>';
+      document.getElementById('modalInstructions').innerHTML = instHTML;
+
+      document.getElementById('modalTime').textContent = card.getAttribute('data-time');
+      document.getElementById('modalServes').textContent = card.getAttribute('data-serves');
+      document.getElementById('modalCalories').textContent = card.getAttribute('data-calories');
+    });
+
+    window.addEventListener('scroll', () => {
+      document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 80);
+    });
+  </script>
+</body>
+</html>

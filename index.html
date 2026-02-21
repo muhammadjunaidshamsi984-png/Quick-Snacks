@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QuickSnacks – Quick & Healthy Snack Recipes</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #e63946;
+      --secondary: #2a9d8f;
+      --light-bg: #fdfaf5;
+      --dark: #2d3436;
+      --gray: #636e72;
+      --shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: black;
+      background: rgb(238, 199, 116);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+    }
+
+    .navbar {
+      transition: all 0.4s ease;
+      background: transparent !important;
+      padding: 1.2rem 0;
+    }
+
+    .navbar.scrolled {
+      background: black !important;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+      padding: 0.9rem 0;
+    }
+
+    .navbar-brand {
+      font-size: 1.9rem;
+      color: white !important;
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 0.9rem;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary) !important;
+      transform: scale(1.08);
+    }
+
+    /* Dropdown improvements */
+    .dropdown-menu {
+      border-radius: 12px;
+      border: none;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+      margin-top: 10px;
+      background: white;
+    }
+
+    .dropdown-item {
+      padding: 10px 20px;
+      transition: all 0.2s;
+    }
+
+    .dropdown-item:hover {
+      background-color: #fdfaf5;
+      color: var(--primary);
+    }
+
+    .dropdown-divider {
+      margin: 6px 0;
+    }
+
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.52), rgba(0,0,0,0.62)),
+                  url('/Images/hero section pic.avif') center/cover no-repeat fixed;
+      color: rgb(243, 240, 240);
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(42,157,143,0.28), rgba(230,57,70,0.22));
+    }
+
+    .hero-content h1 {
+      font-size: 5.2rem;
+      line-height: 1.05;
+      font-weight: 900;
+      text-shadow: 0 8px 25px rgba(0,0,0,0.65);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-content .lead {
+      font-size: 1.55rem;
+      max-width: 720px;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.5);
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-explore {
+      background: var(--primary);
+      border: none;
+      padding: 1rem 2.8rem;
+      font-size: 1.35rem;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: all 0.4s;
+      box-shadow: 0 10px 30px rgba(230,57,70,0.45);
+    }
+
+    .btn-explore:hover {
+      transform: translateY(-8px) scale(1.06);
+      background: #d00000;
+      box-shadow: 0 18px 40px rgba(208,0,0,0.55);
+    }
+
+    .section-title {
+      font-size: 3.4rem;
+      position: relative;
+      display: inline-block;
+      margin-bottom: 3.2rem;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 5px;
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    .card {
+      border: none;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.45s ease;
+      background: white;
+    }
+
+    .card:hover {
+      transform: translateY(-16px);
+      box-shadow: 0 28px 60px rgba(0,0,0,0.2);
+    }
+
+    .card-img-top {
+      height: 260px;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .card:hover .card-img-top {
+      transform: scale(1.15);
+    }
+
+    .gallery img {
+      border-radius: 18px;
+      height: 260px;
+      object-fit: cover;
+      transition: all 0.6s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.12);
+    }
+
+    footer {
+      background: linear-gradient(135deg, #1e272e, #2f3640);
+      color: #dfe6e9;
+      padding: 6rem 0 3rem;
+    }
+
+    footer a:hover { color: var(--primary); }
+
+    /* Search Suggestions Dropdown */
+    #searchSuggestions {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      z-index: 1050;
+      max-height: 340px;
+      overflow-y: auto;
+      background: white;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+      display: none;
+      border: 1px solid #e0e0e0;
+      border-top: none;
+    }
+
+    .suggestion-item {
+      cursor: pointer;
+      transition: background 0.2s;
+      padding: 10px 15px;
+    }
+
+    .suggestion-item:hover {
+      background: #f8f9fa;
+    }
+
+    .suggestion-item img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-right: 12px;
+    }
+
+    .no-results {
+      padding: 15px 20px;
+      color: #888;
+      font-style: italic;
+    }
+
+    @media (max-width: 992px) {
+      .hero-content h1 { font-size: 4rem; }
+      .hero { min-height: 85vh; }
+      .section-title { font-size: 2.8rem; }
+      #searchSuggestions { max-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar with Categories Dropdown -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-fork-knife me-2"></i> QuickSnacks
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+
+          <!-- Categories Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="categories.html" id="navbarCategories" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Categories
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarCategories">
+              <li><a class="dropdown-item" href="/healthy-snacks.html">Healthy Snacks</a></li>
+              <li><a class="dropdown-item" href="/kids-snacks.html">Snacks for Kids</a></li>
+              <li><a class="dropdown-item" href="/easy-stomach.html">Easy on Stomach Snacks</a></li>
+              <li><a class="dropdown-item" href="/smothies.html">Smoothies</a></li>
+              <li><a class="dropdown-item" href="/party-snacks.html">Party Snacks</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item fw-bold text-danger" href="/categories.html">View All Categories →</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="wheretobuy.html">Where to Buy</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <form id="searchForm" class="d-flex ms-3 position-relative" role="search">
+          <input id="searchInput" class="form-control me-2 rounded-pill px-4 py-2" type="search" placeholder="Search recipes (banana, oats, chicken...)" aria-label="Search">
+          <button class="btn btn-outline-light rounded-pill px-3" type="submit"><i class="bi bi-search"></i></button>
+
+          <div id="searchSuggestions" class="list-group shadow"></div>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" data-aos="fade" data-aos-duration="1200">
+    <div class="hero-overlay"></div>
+    <div class="container position-relative">
+      <div class="row">
+        <div class="col-lg-8 hero-content" data-aos="fade-up" data-aos-delay="300">
+          <h1>Quick, Healthy &<br>Absolutely Delicious Snacks</h1>
+          <p class="lead">Energy-boosting bites • Kid-approved fun treats • Gentle on your tummy • Fresh smoothies ready in minutes</p>
+          <a href="categories.html" class="btn btn-explore text-white" data-aos="zoom-in" data-aos-delay="600">Discover Recipes Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="py-5" id="categories">
+    <div class="container">
+      <h2 class="text-center section-title" data-aos="fade-up" data-aos-duration="900">Explore Categories</h2>
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="card h-100 text-center">
+            <img src="/Images/Healthy snacks.PNG" class="card-img-top" alt="Healthy Snacks">
+            <div class="card-body">
+              <h5>Healthy Snacks</h5>
+              <p class="text-muted">Nutritious & full of energy</p>
+              <a href="categories.html#healthy-snacks" class="btn btn-outline-danger">View Recipes</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100 text-center">
+            <img src="/Images/Snacks for kids.PNG" class="card-img-top" alt="Kids Snacks">
+            <div class="card-body">
+              <h5>Snacks for Kids</h5>
+              <p class="text-muted">Fun, colorful & nutritious</p>
+              <a href="categories.html#kids-snacks" class="btn btn-outline-danger">View Recipes</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="card h-100 text-center">
+            <img src="/Images/easy on stomack.PNG" class="card-img-top" alt="Easy on Stomach">
+            <div class="card-body">
+              <h5>Easy on Stomach</h5>
+              <p class="text-muted">Gentle & gut-friendly</p>
+              <a href="categories.html#easy-stomach" class="btn btn-outline-danger">View Recipes</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="400">
+          <div class="card h-100 text-center">
+            <img src="/Images/smothies.PNG" class="card-img-top" alt="Smoothies">
+            <div class="card-body">
+              <h5>Smoothies</h5>
+              <p class="text-muted">Refreshing & packed with nutrients</p>
+              <a href="categories.html#smoothies" class="btn btn-outline-danger">View Recipes</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Recipes -->
+  <section class="bg-white py-5">
+    <div class="container">
+      <h2 class="text-center section-title" data-aos="fade-up" data-aos-duration="900">Featured Recipes</h2>
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="card h-100">
+            <img src="/Images/no bake energy.PNG" class="card-img-top" alt="Energy Bites">
+            <div class="card-body">
+              <h5>No-Bake Energy Bites</h5>
+              <p class="small text-muted">Prep: 10 min | Serves: 10–12 | ~110 kcal per bite</p>
+              <p>Oats, peanut butter, honey, flaxseed – no cooking needed!</p>
+              <a href="categories.html#healthy-snacks" class="btn btn-sm btn-outline-danger">View Recipe</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100">
+            <img src="/Images/APPLE.PNG" class="card-img-top" alt="Apple Nachos">
+            <div class="card-body">
+              <h5>Healthy Apple Nachos</h5>
+              <p class="small text-muted">Prep: 8 min | Serves: 2 | ~140 kcal per serving</p>
+              <p>Apple slices with peanut butter, granola & berries – kids favorite!</p>
+              <a href="categories.html#kids-snacks" class="btn btn-sm btn-outline-danger">View Recipe</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="card h-100">
+            <img src="/Images/GREEN.PNG" class="card-img-top" alt="Green Smoothie">
+            <div class="card-body">
+              <h5>Green Power Smoothie</h5>
+              <p class="small text-muted">Prep: 5 min | Serves: 1–2 | ~190 kcal per serving</p>
+              <p>Spinach, banana, mango, yogurt – nutrient bomb in minutes.</p>
+              <a href="categories.html#smoothies" class="btn btn-sm btn-outline-danger">View Recipe</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Preview -->
+  <section class="py-5">
+    <div class="container text-center">
+      <h2 class="section-title" data-aos="fade-up" data-aos-duration="900">Gallery</h2>
+      <p class="lead text-muted mb-5" data-aos="fade-up" data-aos-delay="150">Moments of joy with quick, tasty & healthy snacks</p>
+      <div class="row g-3 gallery">
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="100">
+          <img src="/Images/Kids Snacks.PNG" class="img-fluid" alt="Kids snacks">
+        </div>
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="img-fluid" alt="Smoothie bowl">
+        </div>
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="300">
+          <img src="/Images/Energy bites.PNG" class="img-fluid" alt="Energy bites">
+        </div>
+        <div class="col-md-3 col-6" data-aos="zoom-in" data-aos-delay="400">
+          <img src="/Images/Health Platter.PNG" class="img-fluid" alt="Healthy platter">
+        </div>
+      </div>
+      <a href="gallery.html" class="btn btn-outline-danger mt-5 px-5 py-3" data-aos="fade-up" data-aos-delay="500">View Full Gallery</a>
+    </div>
+  </section>
+
+  <!-- Reviews Preview -->
+  <section class="py-5 bg-white" id="reviews">
+    <div class="container">
+      <h2 class="text-center section-title" data-aos="fade-up" data-aos-duration="900">What People Say</h2>
+      <div class="row text-center g-4 mt-4">
+        <div class="col-md-4" data-aos="fade-right" data-aos-delay="100">
+          <p class="fs-3 text-warning">★★★★★</p>
+          <p>"These recipes save my busy days — healthy and super tasty!"</p>
+          <small class="text-muted">— Ayesha M.</small>
+        </div>
+        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+          <p class="fs-3 text-warning">★★★★☆</p>
+          <p>"My kids now actually ask for these snacks. Thank you!"</p>
+          <small class="text-muted">— Sara K.</small>
+        </div>
+        <div class="col-md-4" data-aos="fade-left" data-aos-delay="300">
+          <p class="fs-3 text-warning">★★★★★</p>
+          <p>"Finally some gut-friendly snacks that don't taste boring."</p>
+          <small class="text-muted">— Bilal R.</small>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <a href="reviews.html" class="btn btn-outline-danger px-5 py-3">Read More Reviews</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Where to Buy Preview -->
+  <section class="py-5" id="wheretobuy">
+    <div class="container text-center">
+      <h2 class="section-title" data-aos="fade-up" data-aos-duration="900">Where to Buy Ingredients</h2>
+      <p class="lead text-muted mb-5" data-aos="fade-up" data-aos-delay="150">Best spots in Karachi for fresh & organic items</p>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="card h-100 shadow-sm text-center">
+            <div class="card-body">
+              <h5>Imtiaz Super Market</h5>
+              <p>Fresh produce, oats, nuts, honey</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="card h-100 shadow-sm text-center">
+            <div class="card-body">
+              <h5>Al-Fatah</h5>
+              <p>Organic section, Greek yogurt, chia</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="card h-100 shadow-sm text-center">
+            <div class="card-body">
+              <h5>Chase Up / Naheed</h5>
+              <p>Wide range of healthy goods</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="wheretobuy.html" class="btn btn-danger mt-5 px-5 py-3" data-aos="fade-up" data-aos-delay="400">Find More Locations</a>
+    </div>
+  </section>
+
+  <!-- Contact Preview -->
+  <section class="py-5 bg-white" id="contact">
+    <div class="container text-center">
+      <h2 class="section-title" data-aos="fade-up" data-aos-duration="900">Get in Touch</h2>
+      <p class="lead mb-4" data-aos="fade-up" data-aos-delay="150">Questions or ideas? We'd love to hear from you!</p>
+      <p data-aos="fade-up" data-aos-delay="200"><strong>Email:</strong> support@quicksnacks.com</p>
+      <p data-aos="fade-up" data-aos-delay="250"><strong>Phone:</strong> +92 315 2396069</p>
+      <p data-aos="fade-up" data-aos-delay="300"><strong>Location:</strong> Karachi, Pakistan</p>
+      <button onclick="getLocation()" class="btn btn-warning mt-3 px-4 py-2" data-aos="zoom-in" data-aos-delay="400">Show My Location</button>
+      <p id="location" class="mt-4 fw-bold" data-aos="fade-up" data-aos-delay="450"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer data-aos="fade-up" data-aos-duration="1000">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a href="index.html" class="d-flex align-items-center mb-4 text-decoration-none">
+            <i class="bi bi-fork-knife fs-3 me-2" style="color:var(--primary)"></i>
+            <span class="fs-4 fw-bold text-white">QuickSnacks</span>
+          </a>
+          <p class="text-white-50">Quick, healthy & delicious snacks for busy days, happy kids, and happy tummies.</p>
+        </div>
+
+        <div class="col-lg-2">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="#categories" class="text-white-50 text-decoration-none">Categories</a></li>
+            <li><a href="gallery.html" class="text-white-50 text-decoration-none">Gallery</a></li>
+            <li><a href="reviews.html" class="text-white-50 text-decoration-none">Reviews</a></li>
+            <li><a href="wheretobuy.html" class="text-white-50 text-decoration-none">Where to Buy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Newsletter</h5>
+          <p class="text-white-50 mb-3">Weekly healthy snack ideas straight to your inbox.</p>
+          <form>
+            <div class="input-group">
+              <input type="email" class="form-control rounded-pill-start" placeholder="Your email">
+              <button class="btn btn-primary rounded-pill-end px-4" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Contact</h5>
+          <ul class="list-unstyled text-white-50">
+            <li><i class="bi bi-envelope-fill me-2" style="color:var(--primary)"></i> support@quicksnacks.com</li>
+            <li><i class="bi bi-telephone-fill me-2" style="color:var(--primary)"></i> +92 315 2396069</li>
+            <li><i class="bi bi-geo-alt-fill me-2" style="color:var(--primary)"></i> Karachi, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-center mt-5 pt-5 border-top border-secondary">
+        <small>© <span id="currentYear"></span> QuickSnacks — All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    AOS.init({
+      once: true,
+      duration: 800,
+      easing: 'ease-out',
+      offset: 120
+    });
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Real-time Search with TheMealDB API
+    const searchInput = document.getElementById('searchInput');
+    const suggestionsContainer = document.getElementById('searchSuggestions');
+    let searchTimeout;
+
+    searchInput.addEventListener('input', function () {
+      clearTimeout(searchTimeout);
+      const query = this.value.trim();
+
+      if (query.length < 3) {
+        suggestionsContainer.style.display = 'none';
+        return;
+      }
+
+      searchTimeout = setTimeout(async () => {
+        try {
+          const res = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(query)}`);
+          const data = await res.json();
+
+          suggestionsContainer.innerHTML = '';
+          suggestionsContainer.style.display = 'block';
+
+          if (!data.meals || data.meals.length === 0) {
+            suggestionsContainer.innerHTML = '<div class="no-results">No recipes found. Try something else!</div>';
+            return;
+          }
+
+          data.meals.slice(0, 6).forEach(meal => {
+            const item = document.createElement('div');
+            item.className = 'list-group-item list-group-item-action suggestion-item d-flex align-items-center';
+            item.innerHTML = `
+              <img src="${meal.strMealThumb}" alt="${meal.strMeal}" class="me-3">
+              <div>
+                <h6 class="mb-0">${meal.strMeal}</h6>
+                <small class="text-muted">${meal.strCategory || 'Recipe'}</small>
+              </div>
+            `;
+
+            item.addEventListener('click', () => {
+              alert('Selected: ' + meal.strMeal);
+              suggestionsContainer.style.display = 'none';
+            });
+
+            suggestionsContainer.appendChild(item);
+          });
+
+        } catch (err) {
+          suggestionsContainer.innerHTML = '<div class="no-results">Error searching...</div>';
+        }
+      }, 350);
+    });
+
+    document.addEventListener('click', function(e) {
+      if (!searchInput.contains(e.target) && !suggestionsContainer.contains(e.target)) {
+        suggestionsContainer.style.display = 'none';
+      }
+    });
+
+    // Geolocation function
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition, showError);
+      } else {
+        document.getElementById("location").innerHTML = "Geolocation not supported.";
+      }
+    }
+
+    function showPosition(position) {
+      document.getElementById("location").innerHTML = 
+        `Your approximate location: ${position.coords.latitude.toFixed(4)}, ${position.coords.longitude.toFixed(4)}`;
+    }
+
+    function showError(error) {
+      document.getElementById("location").innerHTML = "Could not get location.";
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 80);
+    });
+  </script>
+</body>
+</html>

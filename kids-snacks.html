@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kids Snacks – QuickSnacks</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #e63946;
+      --secondary: #2a9d8f;
+      --shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(to bottom, #ebb27a 50%, rgb(230, 141, 53));
+      color: #222;
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      transition: all 0.4s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(0,0,0,0.88) !important;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero {
+      min-height: 60vh;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)),
+                  url('https://images.unsplash.com/photo-1606857521015-7f9fcf423740?auto=format&fit=crop&w=1350&q=80') center/cover fixed;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 4.5rem);
+      text-shadow: 0 4px 12px rgba(0,0,0,0.7);
+    }
+
+    .snack-card {
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.32s ease;
+      background: white;
+    }
+
+    .snack-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 18px 50px rgba(230,107,107,0.28);
+    }
+
+    .snack-card img {
+      height: 180px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .price-tag {
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .btn-view { background: var(--primary); color: white; }
+    .btn-buy  { background: var(--secondary); color: white; }
+
+    .modal-content {
+      border-radius: 14px;
+    }
+
+    .modal-header {
+      background: var(--primary);
+      color: white;
+    }
+
+    footer {
+      background: #1e272e;
+      color: #aaa;
+      padding: 2rem 0;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 576px) {
+      .hero { min-height: 50vh; }
+      .hero h1 { font-size: 2.6rem; }
+      .snack-card img { height: 150px; }
+      .modal-body img { max-height: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="bi bi-fork-knife me-2"></i> QuickSnacks</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarCategories" role="button" data-bs-toggle="dropdown">
+              Categories
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/healthy-snacks.html">Healthy Snacks</a></li>
+              <li><a class="dropdown-item active" href="/kids-snacks.html">Snacks for Kids</a></li>
+              <li><a class="dropdown-item" href="/easy-stomach.html">Easy on Stomach Snacks</a></li>
+              <li><a class="dropdown-item" href="/smothies.html">Smoothies</a></li>
+              <li><a class="dropdown-item" href="/party-snacks.html">Party Snacks</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item fw-bold text-danger" href="/categories.html">View All Categories →</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="wheretobuy.html">Where to Buy</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <form class="d-flex ms-3" role="search">
+          <input class="form-control me-2 rounded-pill" type="search" placeholder="Search snacks..." aria-label="Search">
+          <button class="btn btn-outline-light rounded-pill" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container text-center">
+      <h1 data-aos="fade-up" data-aos-duration="1000">Fun Snacks for Kids</h1>
+      <p class="lead mt-3" data-aos="fade-up" data-aos-delay="200">Colorful, healthy & super yummy bites that kids love!</p>
+    </div>
+  </section>
+
+  <!-- Cards Section - 15 cards complete -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Rainbow-Fruit-Skewers.JPG" alt="Rainbow Fruit Skewers">
+            <div class="card-body">
+              <h5>Rainbow Fruit Skewers</h5>
+              <p class="card-text">Colorful & juicy • ~90 kcal</p>
+              <p class="price-tag">PKR 280 (8 skewers)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal1">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="50">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Mini-Veggie-Pizzas.JPG" alt="Mini Veggie Pizzas">
+            <div class="card-body">
+              <h5>Mini Veggie Pizzas</h5>
+              <p class="card-text">Fun faces • ~180 kcal</p>
+              <p class="price-tag">PKR 350 (6 minis)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal2">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Banana-Owl-Bites.JPG" alt="Banana Owl Bites">
+            <div class="card-body">
+              <h5>Banana Owl Bites</h5>
+              <p class="card-text">Cute & quick • ~120 kcal</p>
+              <p class="price-tag">PKR 220 (4 owls)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal3">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="150">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Smile-Pancake-Bites.JPG" alt="Smile Pancake Bites">
+            <div class="card-body">
+              <h5>Smile Pancake Bites</h5>
+              <p class="card-text">Tiny happy faces • ~140 kcal</p>
+              <p class="price-tag">PKR 300 (10 bites)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal4">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Monster-Yogurt-Cups.JPG" alt="Monster Yogurt Cups">
+            <div class="card-body">
+              <h5>Monster Yogurt Cups</h5>
+              <p class="card-text">Silly eyes • ~160 kcal</p>
+              <p class="price-tag">PKR 320 (4 cups)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal5">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="250">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Apple-Smiley-Faces.JPG" alt="Apple Smiley Faces">
+            <div class="card-body">
+              <h5>Apple Smiley Faces</h5>
+              <p class="card-text">Peanut butter smiles • ~130 kcal</p>
+              <p class="price-tag">PKR 200 (4 apples)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal6">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Cheese-&-Crackers-Animals.JPG" alt="Cheese & Crackers Animals">
+            <div class="card-body">
+              <h5>Cheese & Crackers Animals</h5>
+              <p class="card-text">Cute shapes • ~170 kcal</p>
+              <p class="price-tag">PKR 280 (8 pieces)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal7">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="350">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Mini-Veggie-Boats.JPG" alt="Mini Veggie Boats">
+            <div class="card-body">
+              <h5>Mini Veggie Boats</h5>
+              <p class="card-text">Cucumber canoes • ~100 kcal</p>
+              <p class="price-tag">PKR 250 (6 boats)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal8">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="400">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Strawberry-Ladybugs.JPG" alt="Strawberry Ladybugs">
+            <div class="card-body">
+              <h5>Strawberry Ladybugs</h5>
+              <p class="card-text">Super cute • ~80 kcal</p>
+              <p class="price-tag">PKR 260 (8 ladybugs)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal9">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="450">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Yogurt-Dipped-Pretzels.JPG" alt="Yogurt Dipped Pretzels">
+            <div class="card-body">
+              <h5>Yogurt Dipped Pretzels</h5>
+              <p class="card-text">Sweet & salty • ~150 kcal</p>
+              <p class="price-tag">PKR 300 (12 sticks)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal10">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 11 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="500">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Caterpillar-Grapes.JPG" alt="Caterpillar Grapes">
+            <div class="card-body">
+              <h5>Caterpillar Grapes</h5>
+              <p class="card-text">Funny & green • ~110 kcal</p>
+              <p class="price-tag">PKR 240 (6 caterpillars)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal11">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 12 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="550">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Bunny-Carrot-Sticks.JPG" alt="Bunny Carrot Sticks">
+            <div class="card-body">
+              <h5>Bunny Carrot Sticks</h5>
+              <p class="card-text">Cute ears • ~70 kcal</p>
+              <p class="price-tag">PKR 180 (6 bunnies)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal12">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 13 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="600">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Cheese-Stick-Snakes.JPG" alt="Cheese Stick Snakes">
+            <div class="card-body">
+              <h5>Cheese Stick Snakes</h5>
+              <p class="card-text">Silly & stretchy • ~140 kcal</p>
+              <p class="price-tag">PKR 260 (6 sticks)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal13">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 14 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="650">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Peanut-Butter-Jelly-Stars.JPG" alt="Peanut Butter Jelly Stars">
+            <div class="card-body">
+              <h5>Peanut Butter Jelly Stars</h5>
+              <p class="card-text">Star shaped • ~160 kcal</p>
+              <p class="price-tag">PKR 280 (8 stars)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal14">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 15 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="700">
+          <div class="snack-card text-center">
+            <img src="/Images/Snacks For Kids/Frozen-Yogurt-Drops.JPG" alt="Frozen Yogurt Drops">
+            <div class="card-body">
+              <h5>Frozen Yogurt Drops</h5>
+              <p class="card-text">Cool & colorful • ~100 kcal</p>
+              <p class="price-tag">PKR 300 (bowl)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal15">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Modals - 15 complete (placeholder content - tum apna real data daal sakte ho) -->
+
+  <!-- Modal 1 -->
+  <div class="modal fade" id="recipeModal1" tabindex="-1" aria-labelledby="recipeModal1Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal1Label">Rainbow Fruit Skewers</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1606857521015-7f9fcf423740?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 10 min | <strong>Serves:</strong> 4 | <strong>~90 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Strawberries</li><li>Orange slices</li><li>Pineapple</li><li>Grapes</li><li>Blueberries</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Fruit ko skewers pe rainbow order mein lagao</li><li>Thanda karo</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2 -->
+  <div class="modal fade" id="recipeModal2" tabindex="-1" aria-labelledby="recipeModal2Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal2Label">Mini Veggie Pizzas</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1562440499-64c8d3f68f88?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 15 min | <strong>Serves:</strong> 4 | <strong>~180 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Mini base</li><li>Sauce</li><li>Cheese</li><li>Veggies</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Sauce lagao</li><li>Cheese aur veggies daalo</li><li>Bake 8-10 min</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3 -->
+  <div class="modal fade" id="recipeModal3" tabindex="-1" aria-labelledby="recipeModal3Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal3Label">Banana Owl Bites</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1613769049987-b31b641f25b1?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 5 min | <strong>Serves:</strong> 2 | <strong>~120 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Banana</li><li>Peanut butter</li><li>Chocolate chips</li><li>Almond slices</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Banana cut karo</li><li>Peanut butter lagao</li><li>Eyes aur beak banao</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4 -->
+  <div class="modal fade" id="recipeModal4" tabindex="-1" aria-labelledby="recipeModal4Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal4Label">Smile Pancake Bites</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 10 min | <strong>Serves:</strong> 4 | <strong>~140 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Mini pancakes</li><li>Strawberries</li><li>Banana + chocolate chips</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Pancakes garam karo</li><li>Smile aur eyes banao</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5 -->
+  <div class="modal fade" id="recipeModal5" tabindex="-1" aria-labelledby="recipeModal5Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal5Label">Monster Yogurt Cups</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1550617931-eb3a88e8454e?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 5 min | <strong>Serves:</strong> 4 | <strong>~160 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Yogurt</li><li>Sprinkles</li><li>Chocolate chips/raisins</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Cup mein yogurt daalo</li><li>Eyes aur mouth banao</li><li>Sprinkle karo</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6 to 15 (same pattern - content change kar do) -->
+  <!-- Modal 6 -->
+  <div class="modal fade" id="recipeModal6" tabindex="-1" aria-labelledby="recipeModal6Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal6Label">Apple Smiley Faces</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1601001435828-419e309a2f53?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 5 min | <strong>Serves:</strong> 2 | <strong>~130 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Apples</li><li>Peanut butter</li><li>Raisins/chips</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Apple slice karo</li><li>Peanut butter lagao</li><li>Smile banao</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7 -->
+  <div class="modal fade" id="recipeModal7" tabindex="-1" aria-labelledby="recipeModal7Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal7Label">Cheese & Crackers Animals</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1622038294588-9f5e6c6e2e3c?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 10 min | <strong>Serves:</strong> 4 | <strong>~170 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Crackers</li><li>Cheese slices</li><li>Veggies for decoration</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Cheese ko animal shape mein cut karo</li><li>Crackers pe rakho</li><li>Decoration karo</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 8 -->
+  <div class="modal fade" id="recipeModal8" tabindex="-1" aria-labelledby="recipeModal8Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal8Label">Mini Veggie Boats</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 10 min | <strong>Serves:</strong> 4 | <strong>~100 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Cucumber</li><li>Hummus or cream cheese</li><li>Veggies</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Cucumber ko boat shape mein cut karo</li><li>Filling daalo</li><li>Sail laga do</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 9 -->
+  <div class="modal fade" id="recipeModal9" tabindex="-1" aria-labelledby="recipeModal9Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal9Label">Strawberry Ladybugs</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1606857521015-7f9fcf423740?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 5 min | <strong>Serves:</strong> 4 | <strong>~80 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Strawberries</li><li>Chocolate chips</li><li>White icing</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Strawberry cut karo</li><li>Spots banao</li><li>Face lagao</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 10 -->
+  <div class="modal fade" id="recipeModal10" tabindex="-1" aria-labelledby="recipeModal10Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal10Label">Yogurt Dipped Pretzels</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1550617931-eb3a88e8454e?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 10 min + chill | <strong>Serves:</strong> 4 | <strong>~150 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Pretzels</li><li>Yogurt melts</li><li>Sprinkles</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Pretzels dip karo</li><li>Sprinkle karo</li><li>Thanda karo</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 11 -->
+  <div class="modal fade" id="recipeModal11" tabindex="-1" aria-labelledby="recipeModal11Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal11Label">Caterpillar Grapes</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 5 min | <strong>Serves:</strong> 4 | <strong>~110 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Grapes</li><li>Skewers</li><li>Marshmallow eyes</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Grapes skewers pe lagao</li><li>Face banao</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 12 -->
+  <div class="modal fade" id="recipeModal12" tabindex="-1" aria-labelledby="recipeModal12Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal12Label">Bunny Carrot Sticks</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1606857521015-7f9fcf423740?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 5 min | <strong>Serves:</strong> 4 | <strong>~70 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Carrots</li><li>Cream cheese</li><li>Olive slices</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Carrot cut karo</li><li>Ears aur eyes lagao</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 13 -->
+  <div class="modal fade" id="recipeModal13" tabindex="-1" aria-labelledby="recipeModal13Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal13Label">Cheese Stick Snakes</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 5 min | <strong>Serves:</strong> 4 | <strong>~140 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Cheese sticks</li><li>Olives</li><li>Carrot</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Cheese stick pe face banao</li><li>Tongue lagao</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 14 -->
+  <div class="modal fade" id="recipeModal14" tabindex="-1" aria-labelledby="recipeModal14Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal14Label">Peanut Butter Jelly Stars</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1601001435828-419e309a2f53?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 10 min | <strong>Serves:</strong> 4 | <strong>~160 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Bread</li><li>Peanut butter</li><li>Jelly</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Star cutter se cut karo</li><li>PB aur jelly lagao</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 15 -->
+  <div class="modal fade" id="recipeModal15" tabindex="-1" aria-labelledby="recipeModal15Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal15Label">Frozen Yogurt Drops</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="https://images.unsplash.com/photo-1550617931-eb3a88e8454e?w=500" class="img-fluid rounded" alt="">
+          <p><strong>Prep:</strong> 5 min + freeze | <strong>Serves:</strong> 4 | <strong>~100 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul><li>Yogurt</li><li>Berries</li><li>Honey</li></ul>
+          <h6>Steps</h6>
+          <ol><li>Yogurt mix karo</li><li>Drops banao</li><li>Freeze 2-3 hours</li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Modal - Healthy snacks page jaisa detailed form -->
+<div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="orderModalLabel">Place Your Order</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form id="orderForm" class="row g-3">
+          <div class="col-12">
+            <label class="form-label fw-bold">Full Name</label>
+            <input type="text" class="form-control form-control-lg" placeholder="Your full name" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-bold">Phone Number</label>
+            <input type="tel" class="form-control form-control-lg" placeholder="+92 3XX XXXXXXX" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-bold">Email (optional)</label>
+            <input type="email" class="form-control form-control-lg" placeholder="your@email.com">
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-bold">Delivery Address</label>
+            <textarea class="form-control form-control-lg" rows="3" placeholder="House #, Street, Area, Karachi" required></textarea>
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-bold">Quantity</label>
+            <input type="number" class="form-control form-control-lg" min="1" value="1" required>
+          </div>
+          <div class="col-6">
+            <label class="form-label fw-bold">Snack</label>
+            <select class="form-select form-select-lg" required>
+              <option value="">Select item</option>
+              <option>Rainbow Fruit Skewers</option>
+              <option>Mini Veggie Pizzas</option>
+              <option>Banana Owl Bites</option>
+              <option>Smile Pancake Bites</option>
+              <option>Monster Yogurt Cups</option>
+              <option>Apple Smiley Faces</option>
+              <option>Cheese & Crackers Animals</option>
+              <option>Mini Veggie Boats</option>
+              <option>Strawberry Ladybugs</option>
+              <option>Yogurt Dipped Pretzels</option>
+              <option>Caterpillar Grapes</option>
+              <option>Bunny Carrot Sticks</option>
+              <option>Cheese Stick Snakes</option>
+              <option>Peanut Butter Jelly Stars</option>
+              <option>Frozen Yogurt Drops</option>
+            </select>
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-bold">Notes / Special Request</label>
+            <textarea class="form-control form-control-lg" rows="3" placeholder="Any allergies, special instructions, delivery time preference..."></textarea>
+          </div>
+          <div class="col-12 mt-4">
+            <button type="submit" class="btn btn-success btn-lg w-100">Submit Order</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Footer -->
+  <footer class="text-center py-4">
+    © <span id="currentYear"></span> QuickSnacks – All rights reserved.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true, duration: 700 });
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    window.addEventListener('scroll', () => {
+      document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+   // ... baaki script same rahega ...
+
+  // Order form submit handling
+  document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    alert("Your order has been submitted successfully! We will contact you soon via phone.");
+    const orderModal = bootstrap.Modal.getInstance(document.getElementById('orderModal'));
+    orderModal.hide();
+    this.reset(); // form clear kar dega
+  });
+  </script>
+</body>
+</html>

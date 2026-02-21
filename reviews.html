@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reviews – QuickSnacks | What People Say</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+   :root {
+      --primary: #e63946;
+      --secondary: #2a9d8f;
+      --light-bg: #fdfaf5;
+      --dark: #2d3436;
+      --gray: #636e72;
+      --shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: black;
+      background: rgb(238, 199, 116);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+    }
+
+    .navbar {
+      transition: all 0.4s ease;
+      background: transparent !important;
+      padding: 1.2rem 0;
+    }
+
+    .navbar.scrolled {
+      background: black !important;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+      padding: 0.9rem 0;
+    }
+
+    .navbar-brand {
+      font-size: 1.9rem;
+      color: white !important;
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 0.9rem;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary) !important;
+      transform: scale(1.08);
+    }
+
+    /* Dropdown improvements */
+    .dropdown-menu {
+      border-radius: 12px;
+      border: none;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+      margin-top: 10px;
+      background: white;
+    }
+
+    .dropdown-item {
+      padding: 10px 20px;
+      transition: all 0.2s;
+    }
+
+    .dropdown-item:hover {
+      background-color: #fdfaf5;
+      color: var(--primary);
+    }
+
+    .dropdown-divider {
+      margin: 6px 0;
+    }
+    .hero-reviews {
+      min-height: 70vh;
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+                  url('https://images.unsplash.com/photo-1556911220-e15b29f7e892?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover no-repeat fixed;
+      color: white;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(42,157,143,0.28), rgba(230,57,70,0.22));
+    }
+
+    .hero-reviews h1 {
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 900;
+      text-shadow: 0 8px 25px rgba(0,0,0,0.7);
+    }
+
+    .lead {
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      max-width: 800px;
+      margin: 0 auto 2.5rem;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+    }
+
+    .btn-explore {
+      background: var(--primary);
+      border: none;
+      padding: 0.9rem 2.5rem;
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      font-weight: 600;
+      border-radius: 50px;
+      box-shadow: 0 10px 30px rgba(230,57,70,0.45);
+    }
+
+    .btn-explore:hover {
+      transform: translateY(-6px) scale(1.05);
+      background: #d00000;
+    }
+
+    .review-card {
+      border: none;
+      border-radius: 16px;
+      background: white;
+      box-shadow: var(--shadow);
+      transition: all 0.4s ease;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .review-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 55px rgba(0,0,0,0.18);
+    }
+
+    .review-header {
+      background: linear-gradient(135deg, var(--secondary), #1e7a6e);
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .stars {
+      color: #ffc107;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .review-body {
+      padding: 1.5rem;
+    }
+
+    .review-text {
+      font-style: italic;
+      color: #444;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    .review-author {
+      font-weight: 600;
+      color: var(--dark);
+      text-align: right;
+    }
+
+    .review-form {
+      background: white;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 2.5rem;
+      max-width: 750px;
+      margin: 4rem auto 0;
+    }
+
+    .star-rating {
+      font-size: 2.2rem;
+      color: #ddd;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .star-rating:hover,
+    .star-rating.selected {
+      color: #ffc107;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 0.25rem rgba(230,57,70,0.25);
+    }
+
+    .preview-img {
+      max-width: 180px;
+      border-radius: 8px;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #1e272e, #2f3640);
+      color: #dfe6e9;
+      padding: 6rem 0 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-reviews { min-height: 60vh; }
+      .review-form { padding: 1.8rem; }
+      .review-header { padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+   <!-- Navbar with Categories Dropdown -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-fork-knife me-2"></i> QuickSnacks
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+          <!-- Categories Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="categories.html" id="navbarCategories" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Categories
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarCategories">
+              <li><a class="dropdown-item" href="/healthy-snacks.html">Healthy Snacks</a></li>
+              <li><a class="dropdown-item" href="/kids-snacks.html">Snacks for Kids</a></li>
+              <li><a class="dropdown-item" href="/easy-stomach.html">Easy on Stomach Snacks</a></li>
+              <li><a class="dropdown-item" href="/smothies.html">Smoothies</a></li>
+              <li><a class="dropdown-item" href="/party-snacks.html">Party Snacks</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item fw-bold text-danger" href="categories.html">View All Categories →</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link active" href="reviews.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="wheretobuy.html">Where to Buy</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <form id="searchForm" class="d-flex ms-3 position-relative" role="search">
+          <input id="searchInput" class="form-control me-2 rounded-pill px-4 py-2" type="search" placeholder="Search recipes (banana, oats, chicken...)" aria-label="Search">
+          <button class="btn btn-outline-light rounded-pill px-3" type="submit"><i class="bi bi-search"></i></button>
+
+          <div id="searchSuggestions" class="list-group shadow"></div>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-reviews text-center" data-aos="fade" data-aos-duration="1200">
+    <div class="container">
+      <h1 data-aos="fade-up" data-aos-delay="300">What People Say</h1>
+      <p class="lead mb-5" data-aos="fade-up" data-aos-delay="500">
+        Real stories from real snack lovers — see why QuickSnacks is making busy days tastier and healthier
+      </p>
+      <a href="#reviews-grid" class="btn btn-explore text-white" data-aos="zoom-in" data-aos-delay="700">
+        Read Reviews
+      </a>
+    </div>
+  </section>
+
+  <!-- Reviews Grid -->
+  <section class="py-5 bg-white" id="reviews-grid">
+    <div class="container">
+      <h2 class="text-center section-title mb-5" data-aos="fade-up">Loved by Families & Foodies</h2>
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="review-card h-100">
+            <div class="review-header">
+              <div class="stars">★★★★★</div>
+              <h5 class="mb-0">Ayesha M.</h5>
+              <small>Mother of 2, Karachi</small>
+            </div>
+            <div class="review-body">
+              <p class="review-text">
+                "These recipes are lifesavers on busy school days! My kids now actually ask for the energy bites and apple nachos. Healthy, quick, and no complaints — thank you QuickSnacks!"
+              </p>
+              <p class="review-author mb-0">— Ayesha M.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+          <div class="review-card h-100">
+            <div class="review-header">
+              <div class="stars">★★★★☆</div>
+              <h5 class="mb-0">Sara K.</h5>
+              <small>Working Mom, Lahore</small>
+            </div>
+            <div class="review-body">
+              <p class="review-text">
+                "Finally found snacks that are actually healthy and taste amazing. The smoothies are a hit — my toddler drinks the green one without knowing there's spinach in it! Highly recommend."
+              </p>
+              <p class="review-author mb-0">— Sara K.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="review-card h-100">
+            <div class="review-header">
+              <div class="stars">★★★★★</div>
+              <h5 class="mb-0">Bilal R.</h5>
+              <small>Fitness Enthusiast, Islamabad</small>
+            </div>
+            <div class="review-body">
+              <p class="review-text">
+                "Perfect for post-workout snacks. The no-bake energy bites give sustained energy without sugar crash. Easy to make, delicious, and guilt-free. 10/10!"
+              </p>
+              <p class="review-author mb-0">— Bilal R.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="250">
+          <div class="review-card h-100">
+            <div class="review-header">
+              <div class="stars">★★★★★</div>
+              <h5 class="mb-0">Fatima Z.</h5>
+              <small>Homemaker, Karachi</small>
+            </div>
+            <div class="review-body">
+              <p class="review-text">
+                "The gut-friendly recipes are a game changer. No bloating, no heaviness — just tasty and light snacks. The overnight oats are now a breakfast staple in our home!"
+              </p>
+              <p class="review-author mb-0">— Fatima Z.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="review-card h-100">
+            <div class="review-header">
+              <div class="stars">★★★★☆</div>
+              <h5 class="mb-0">Ahmed S.</h5>
+              <small>Student, Hyderabad</small>
+            </div>
+            <div class="review-body">
+              <p class="review-text">
+                "Quick to make between study sessions. The apple nachos are my go-to snack — sweet, crunchy, and actually healthy. Keeps me full longer than chips!"
+              </p>
+              <p class="review-author mb-0">— Ahmed S.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="350">
+          <div class="review-card h-100">
+            <div class="review-header">
+              <div class="stars">★★★★★</div>
+              <h5 class="mb-0">Zara H.</h5>
+              <small>Office Worker, Karachi</small>
+            </div>
+            <div class="review-body">
+              <p class="review-text">
+                "I love how fast these recipes are. 5-minute smoothies in the morning give me energy for the whole day. My colleagues keep asking for the recipe!"
+              </p>
+              <p class="review-author mb-0">— Zara H.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Review Submission Form -->
+  <section class="py-5" id="submit-review">
+    <div class="container">
+      <div class="review-form mx-auto" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="text-center mb-4">Share Your Experience</h3>
+        <p class="text-center text-muted mb-5">We’d love to hear how QuickSnacks has helped you! Your review helps others discover healthy & tasty snacks.</p>
+
+        <form id="reviewForm" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="reviewName" class="form-label">Your Name *</label>
+              <input type="text" class="form-control" id="reviewName" required>
+              <div class="invalid-feedback">Please enter your name.</div>
+            </div>
+
+            <div class="col-md-6">
+              <label for="reviewEmail" class="form-label">Email *</label>
+              <input type="email" class="form-control" id="reviewEmail" required>
+              <div class="invalid-feedback">Please enter a valid email.</div>
+            </div>
+          </div>
+
+          <div class="my-4">
+            <label class="form-label">Rating *</label>
+            <div class="star-rating d-flex justify-content-center gap-2 fs-3" id="starRating">
+              <i class="bi bi-star-fill" data-value="1"></i>
+              <i class="bi bi-star-fill" data-value="2"></i>
+              <i class="bi bi-star-fill" data-value="3"></i>
+              <i class="bi bi-star-fill" data-value="4"></i>
+              <i class="bi bi-star-fill" data-value="5"></i>
+            </div>
+            <input type="hidden" id="reviewRating" value="" required>
+            <div class="invalid-feedback text-center">Please select a rating.</div>
+          </div>
+
+          <div class="mb-4">
+            <label for="reviewText" class="form-label">Your Review *</label>
+            <textarea class="form-control" id="reviewText" rows="5" required minlength="10"></textarea>
+            <div class="invalid-feedback">Please write at least 10 characters.</div>
+          </div>
+
+          <div class="mb-4">
+            <label for="reviewPhoto" class="form-label">Upload a photo (optional)</label>
+            <input type="file" class="form-control" id="reviewPhoto" accept="image/*">
+            <img id="photoPreview" class="preview-img mt-3" alt="Photo Preview">
+          </div>
+
+          <div class="text-center">
+            <button type="submit" class="btn btn-explore text-white px-5 py-3">Submit Review</button>
+          </div>
+        </form>
+
+        <!-- Success Message -->
+        <div id="successMessage" class="alert alert-success mt-4 text-center" style="display: none;">
+          <i class="bi bi-check-circle-fill me-2"></i>
+          Thank you! Your review has been submitted successfully.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer data-aos="fade-up" data-aos-duration="1000">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a href="index.html" class="d-flex align-items-center mb-3 text-white text-decoration-none">
+            <i class="bi bi-fork-knife fs-3 me-2" style="color:var(--primary)"></i>
+            <span class="fs-4 fw-bold">QuickSnacks</span>
+          </a>
+          <p class="text-white-50">Quick, healthy & delicious snacks for busy days, happy kids, and happy tummies.</p>
+        </div>
+
+        <div class="col-lg-2">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+            <li><a href="categories.html" class="text-white-50 text-decoration-none">Categories</a></li>
+            <li><a href="gallery.html" class="text-white-50 text-decoration-none">Gallery</a></li>
+            <li><a href="reviews.html" class="text-white-50 text-decoration-none">Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Newsletter</h5>
+          <p class="text-white-50 mb-3">Get new healthy snack ideas every week.</p>
+          <form>
+            <div class="input-group">
+              <input type="email" class="form-control rounded-pill-start" placeholder="Your email">
+              <button class="btn btn-primary rounded-pill-end px-4" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Contact</h5>
+          <ul class="list-unstyled text-white-50">
+            <li><i class="bi bi-envelope-fill me-2" style="color:var(--primary)"></i> support@quicksnacks.com</li>
+            <li><i class="bi bi-telephone-fill me-2" style="color:var(--primary)"></i> +92 315 2396069</li>
+            <li><i class="bi bi-geo-alt-fill me-2" style="color:var(--primary)"></i> Karachi, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-center mt-5 pt-5 border-top border-secondary">
+        <small>© <span id="currentYear"></span> QuickSnacks — All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    AOS.init({
+      once: true,
+      duration: 800,
+      easing: 'ease-out',
+      offset: 120
+    });
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // Star Rating
+    const starIcons = document.querySelectorAll('.star-rating i');
+    const ratingInput = document.getElementById('reviewRating');
+
+    starIcons.forEach(star => {
+      star.addEventListener('click', () => {
+        const value = star.getAttribute('data-value');
+        ratingInput.value = value;
+
+        starIcons.forEach(s => {
+          if (s.getAttribute('data-value') <= value) {
+            s.classList.add('selected');
+          } else {
+            s.classList.remove('selected');
+          }
+        });
+      });
+
+      // Hover preview
+      star.addEventListener('mouseover', () => {
+        const value = star.getAttribute('data-value');
+        starIcons.forEach(s => {
+          s.style.color = (s.getAttribute('data-value') <= value) ? '#ffc107' : '#ddd';
+        });
+      });
+
+      star.addEventListener('mouseout', () => {
+        starIcons.forEach(s => {
+          s.style.color = s.classList.contains('selected') ? '#ffc107' : '#ddd';
+        });
+      });
+    });
+
+    // Photo Preview
+    document.getElementById('reviewPhoto').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+          const preview = document.getElementById('photoPreview');
+          preview.src = ev.target.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Form Submission (simulated - shows success message)
+    document.getElementById('reviewForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      if (!this.checkValidity()) {
+        e.stopPropagation();
+        this.classList.add('was-validated');
+        return;
+      }
+
+      // Show success
+      document.getElementById('successMessage').style.display = 'block';
+
+      // Reset form
+      this.reset();
+      document.getElementById('photoPreview').style.display = 'none';
+      ratingInput.value = '';
+      starIcons.forEach(s => s.classList.remove('selected'));
+
+      // Hide success after 5 seconds
+      setTimeout(() => {
+        document.getElementById('successMessage').style.display = 'none';
+      }, 5000);
+    });
+  </script>
+</body>
+</html>

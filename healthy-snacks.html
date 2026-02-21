@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Healthy Snacks – QuickSnacks</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+   :root {
+      --primary: #e63946;
+      --secondary: #2a9d8f;
+      --light-bg: #fdfaf5;
+      --dark: #2d3436;
+      --gray: #636e72;
+      --shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: black;
+      background: linear-gradient(to bottom, #ebb27a 50%, rgb(230, 141, 53));
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+    }
+
+    .navbar {
+      transition: all 0.4s ease;
+      background: transparent !important;
+      padding: 1.2rem 0;
+    }
+
+    .navbar.scrolled {
+      background: black !important;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+      padding: 0.9rem 0;
+    }
+
+    .navbar-brand {
+      font-size: 1.9rem;
+      color: white !important;
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 0.9rem;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary) !important;
+      transform: scale(1.08);
+    }
+
+    .dropdown-menu {
+      border-radius: 12px;
+      border: none;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+      margin-top: 10px;
+      background: white;
+    }
+
+    .dropdown-item {
+      padding: 10px 20px;
+      transition: all 0.2s;
+    }
+
+    .dropdown-item:hover {
+      background-color: #fdfaf5;
+      color: var(--primary);
+    }
+
+    .hero {
+      min-height: 65vh;
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+                  url('/Images/Healthy-Snacks.JPG') center/cover no-repeat fixed;
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: 4.2rem;
+      font-weight: 900;
+      text-shadow: 0 6px 20px rgba(0,0,0,0.7);
+    }
+
+    .snack-card {
+      border: none;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.35s ease;
+      background: white;
+    }
+
+    .snack-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.18);
+    }
+
+    .snack-card img {
+      height: 170px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .card-body {
+      padding: 1.1rem;
+    }
+
+    .card-title {
+      font-size: 1.22rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-text {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 0.6rem;
+    }
+
+    .price-tag {
+      font-weight: 700;
+      color: var(--secondary);
+      font-size: 1.05rem;
+    }
+
+    .btn-view, .btn-buy {
+      border: none;
+      border-radius: 50px;
+      padding: 0.45rem 1.1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .btn-view { background: var(--primary); color: white; }
+    .btn-buy  { background: #198754; color: white; }
+
+    .modal-content {
+      border-radius: 14px;
+    }
+
+    .modal-header {
+      background: var(--primary);
+      color: white;
+    }
+
+    .modal-body img {
+      max-height: 220px;
+      object-fit: contain;
+      margin-bottom: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .modal-body h6 {
+      margin-top: 1rem;
+      font-size: 1.1rem;
+    }
+
+    .modal-body ul, .modal-body ol {
+      font-size: 0.95rem;
+      margin-bottom: 0.8rem;
+    }
+
+    footer {
+      background: #1e272e;
+      color: #aaa;
+      padding: 1.5rem 0;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    @media (max-width: 576px) {
+      .hero h1 { font-size: 2.8rem; }
+      .snack-card img { height: 150px; }
+      .modal-body img { max-height: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-fork-knife me-2"></i> QuickSnacks
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="categories.html" id="navbarCategories" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Categories
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarCategories">
+              <li><a class="dropdown-item active" href="/healthy-snacks.html">Healthy Snacks</a></li>
+              <li><a class="dropdown-item" href="/kids-snacks.html">Snacks for Kids</a></li>
+              <li><a class="dropdown-item" href="/easy-stomach.html">Easy on Stomach Snacks</a></li>
+              <li><a class="dropdown-item" href="/smothies.html">Smoothies</a></li>
+              <li><a class="dropdown-item" href="/party-snacks.html">Party Snacks</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item fw-bold text-danger" href="/categories.html">View All Categories →</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="/gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="/reviews.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="/wheretobuy.html">Where to Buy</a></li>
+          <li class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></li>
+        </ul>
+
+        <form id="searchForm" class="d-flex ms-3 position-relative" role="search">
+          <input id="searchInput" class="form-control me-2 rounded-pill px-4 py-2" type="search" placeholder="Search recipes (banana, oats, chicken...)" aria-label="Search">
+          <button class="btn btn-outline-light rounded-pill px-3" type="submit"><i class="bi bi-search"></i></button>
+          <div id="searchSuggestions" class="list-group shadow"></div>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container text-center">
+      <h1 data-aos="fade-up" data-aos-duration="1000">Healthy Snacks</h1>
+      <p class="lead mt-3" data-aos="fade-up" data-aos-delay="200">Quick, nutritious & tasty options for every day</p>
+    </div>
+  </section>
+
+  <!-- 15 Cards (same layout as kids page) -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/No-Bake-Energy-Balls.JPG" alt="No-Bake Energy Balls">
+            <div class="card-body">
+              <h5>No-Bake Energy Balls</h5>
+              <p class="card-text">6 ingredients • ~110 kcal/bite</p>
+              <p class="price-tag">PKR 300 (12 pcs)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal1">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="50">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/Healthy-Apple-Nachos.JPG" alt="Healthy Apple Nachos">
+            <div class="card-body">
+              <h5>Healthy Apple Nachos</h5>
+              <p class="card-text">Fun & crunchy • ~140 kcal</p>
+              <p class="price-tag">PKR 220 (2 servings)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal2">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="100">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/Chia-Seed-Pudding.JPG" alt="Chia Seed Pudding">
+            <div class="card-body">
+              <h5>Chia Seed Pudding</h5>
+              <p class="card-text">Vegan & omega-3 • ~220 kcal</p>
+              <p class="price-tag">PKR 350 (2 jars)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal3">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="150">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/Greek-Yogurt-Parfait.JPG" alt="Greek Yogurt Parfait">
+            <div class="card-body">
+              <h5>Greek Yogurt Parfait</h5>
+              <p class="card-text">High protein • ~200 kcal</p>
+              <p class="price-tag">PKR 280 (1 jar)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal4">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="200">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/Veggie-Sticks-Hummus.JPG" alt="Veggie Sticks + Hummus">
+            <div class="card-body">
+              <h5>Veggie Sticks + Hummus</h5>
+              <p class="card-text">Low cal dip • ~150 kcal</p>
+              <p class="price-tag">PKR 250 (4 servings)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal5">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="250">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/Almond-Butter-Banana-Bites.JPG" alt="Almond Butter Banana Bites">
+            <div class="card-body">
+              <h5>Almond Butter Banana Bites</h5>
+              <p class="card-text">Potassium boost • ~180 kcal</p>
+              <p class="price-tag">PKR 180 (2 bananas)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal6">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="300">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/Spicy-Roasted-Chickpeas.JPG" alt="Spicy Roasted Chickpeas">
+            <div class="card-body">
+              <h5>Spicy Roasted Chickpeas</h5>
+              <p class="card-text">Protein snack • ~160 kcal</p>
+              <p class="price-tag">PKR 200 (200g)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal7">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="350">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/Crispy-Kale-Chips.JPG" alt="Crispy Kale Chips">
+            <div class="card-body">
+              <h5>Crispy Kale Chips</h5>
+              <p class="card-text">Baked & light • ~90 kcal</p>
+              <p class="price-tag">PKR 320 (large bag)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal8">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="400">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/Homemade-Trail-Mix.JPG" alt="Homemade Trail Mix">
+            <div class="card-body">
+              <h5>Homemade Trail Mix</h5>
+              <p class="card-text">Nuts & dried fruit • ~200 kcal</p>
+              <p class="price-tag">PKR 400 (300g)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal9">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="450">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/Oat-&-Date-Energy-Bars.JPG" alt="Oat & Date Energy Bars">
+            <div class="card-body">
+              <h5>Oat & Date Energy Bars</h5>
+              <p class="card-text">No sugar added • ~150 kcal/bar</p>
+              <p class="price-tag">PKR 450 (8 bars)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal10">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 11 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="500">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/Fresh-Fruit-Skewers.JPG" alt="Fresh Fruit Skewers">
+            <div class="card-body">
+              <h5>Fresh Fruit Skewers</h5>
+              <p class="card-text">Vitamin boost • ~120 kcal</p>
+              <p class="price-tag">PKR 280 (6 skewers)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal11">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 12 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="550">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/Yogurt-&-Mixed-Berries.JPG" alt="Yogurt & Mixed Berries">
+            <div class="card-body">
+              <h5>Yogurt & Mixed Berries</h5>
+              <p class="card-text">Antioxidant rich • ~190 kcal</p>
+              <p class="price-tag">PKR 320 (2 cups)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal12">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 13 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="600">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/Celery-with-Peanut-Butter.JPG" alt="Celery with Peanut Butter">
+            <div class="card-body">
+              <h5>Celery with Peanut Butter</h5>
+              <p class="card-text">Classic low-carb • ~130 kcal</p>
+              <p class="price-tag">PKR 200 (4 sticks)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal13">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 14 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="650">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/Baked-Quinoa-Bites.JPG" alt="Baked Quinoa Bites">
+            <div class="card-body">
+              <h5>Baked Quinoa Bites</h5>
+              <p class="card-text">Gluten-free protein • ~170 kcal</p>
+              <p class="price-tag">PKR 380 (12 bites)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal14">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 15 -->
+        <div class="col-6 col-md-6 col-lg-4 col-xl-3" data-aos="fade-up" data-aos-delay="700">
+          <div class="snack-card text-center">
+            <img src="/Images/Healthy Snacks/Date-&-Nut-Energy-Balls.JPG" alt="Date & Nut Energy Balls">
+            <div class="card-body">
+              <h5>Date & Nut Energy Balls</h5>
+              <p class="card-text">Natural sweetness • ~140 kcal</p>
+              <p class="price-tag">PKR 420 (15 pcs)</p>
+              <div class="d-flex justify-content-center gap-2 mt-2 flex-wrap">
+                <button class="btn btn-view btn-sm" data-bs-toggle="modal" data-bs-target="#recipeModal15">View Details</button>
+                <button class="btn btn-buy btn-sm" data-bs-toggle="modal" data-bs-target="#orderModal">Buy Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Concise Recipe Modals (same style as Kids page – short & clean) -->
+
+  <!-- Modal 1 -->
+  <div class="modal fade" id="recipeModal1" tabindex="-1" aria-labelledby="recipeModal1Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal1Label">No-Bake Energy Balls</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/No-Bake-Energy-Balls.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 10 min  |  <strong>Serves:</strong> 12  |  <strong>~110 kcal/ball</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>1 cup oats</li>
+            <li>½ cup peanut butter</li>
+            <li>⅓ cup honey</li>
+            <li>¼ cup flaxseed</li>
+            <li>¼ cup chocolate chips (opt)</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Mix everything</li>
+            <li>Roll into balls</li>
+            <li>Chill 30 min</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> Fiber + protein, no cooking</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2 -->
+  <div class="modal fade" id="recipeModal2" tabindex="-1" aria-labelledby="recipeModal2Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal2Label">Healthy Apple Nachos</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/Healthy-Apple-Nachos.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 8 min  |  <strong>Serves:</strong> 2  |  <strong>~140 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>2 apples (sliced)</li>
+            <li>2–3 tbsp peanut butter</li>
+            <li>2 tbsp granola/nuts</li>
+            <li>Berries or raisins</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Slice apples</li>
+            <li>Drizzle peanut butter</li>
+            <li>Top with extras</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> Fiber-rich, quick & tasty</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3 -->
+  <div class="modal fade" id="recipeModal3" tabindex="-1" aria-labelledby="recipeModal3Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal3Label">Chia Seed Pudding</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/Chia-Seed-Pudding.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 5 min + overnight  |  <strong>Serves:</strong> 2  |  <strong>~220 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>¼ cup chia seeds</li>
+            <li>1 cup almond milk</li>
+            <li>1–2 tbsp honey</li>
+            <li>½ tsp vanilla</li>
+            <li>Fruit topping</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Mix in jar</li>
+            <li>Stir after 5 min</li>
+            <li>Chill overnight</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> Omega-3 & fiber, make ahead</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4 -->
+  <div class="modal fade" id="recipeModal4" tabindex="-1" aria-labelledby="recipeModal4Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal4Label">Greek Yogurt Parfait</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/Greek-Yogurt-Parfait.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 5 min  |  <strong>Serves:</strong> 1  |  <strong>~200 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>1 cup Greek yogurt</li>
+            <li>½ cup berries</li>
+            <li>¼ cup granola</li>
+            <li>Honey (optional)</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Layer yogurt & berries</li>
+            <li>Add granola</li>
+            <li>Drizzle honey</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> High protein, quick & filling</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5 -->
+  <div class="modal fade" id="recipeModal5" tabindex="-1" aria-labelledby="recipeModal5Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal5Label">Veggie Sticks + Hummus</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/Veggie-Sticks-Hummus.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 10 min  |  <strong>Serves:</strong> 4  |  <strong>~150 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>Carrots, celery, cucumber</li>
+            <li>Bell pepper</li>
+            <li>1 cup hummus</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Cut veggies</li>
+            <li>Arrange nicely</li>
+            <li>Dip in hummus</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> Very low calorie, vitamin boost</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6 -->
+  <div class="modal fade" id="recipeModal6" tabindex="-1" aria-labelledby="recipeModal6Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal6Label">Almond Butter Banana Bites</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/Almond-Butter-Banana-Bites.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 5 min  |  <strong>Serves:</strong> 2  |  <strong>~180 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>2 bananas</li>
+            <li>2–3 tbsp almond butter</li>
+            <li>Chopped nuts</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Slice bananas</li>
+            <li>Spread almond butter</li>
+            <li>Top with nuts</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> Potassium + healthy fats</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 7 -->
+  <div class="modal fade" id="recipeModal7" tabindex="-1" aria-labelledby="recipeModal7Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal7Label">Spicy Roasted Chickpeas</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/Spicy-Roasted-Chickpeas.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 5 min + bake  |  <strong>Serves:</strong> 4  |  <strong>~160 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>1 can chickpeas</li>
+            <li>1 tbsp olive oil</li>
+            <li>Paprika, cumin, chili</li>
+            <li>Salt</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Toss with oil & spices</li>
+            <li>Bake 25–35 min at 200°C</li>
+            <li>Cool & enjoy</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> High protein, crunchy snack</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 8 -->
+  <div class="modal fade" id="recipeModal8" tabindex="-1" aria-labelledby="recipeModal8Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal8Label">Crispy Kale Chips</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/Crispy-Kale-Chips.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 5 min + bake  |  <strong>Serves:</strong> 2  |  <strong>~90 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>1 bunch kale</li>
+            <li>1–1½ tbsp olive oil</li>
+            <li>Salt & spices</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Tear kale, toss with oil</li>
+            <li>Bake 12–18 min at 150°C</li>
+            <li>Cool & eat</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> Super low cal, vitamin rich</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 9 -->
+  <div class="modal fade" id="recipeModal9" tabindex="-1" aria-labelledby="recipeModal9Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal9Label">Homemade Trail Mix</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/Homemade-Trail-Mix.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 5 min  |  <strong>Serves:</strong> 6  |  <strong>~200 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>Almonds & walnuts</li>
+            <li>Dried cranberries</li>
+            <li>Pumpkin seeds</li>
+            <li>Dark chocolate chips</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Mix everything</li>
+            <li>Portion into bags</li>
+            <li>Store & go</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> Portable energy boost</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 10 -->
+  <div class="modal fade" id="recipeModal10" tabindex="-1" aria-labelledby="recipeModal10Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal10Label">Oat & Date Energy Bars</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/Oat-&-Date-Energy-Bars.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 10 min + chill  |  <strong>Serves:</strong> 8  |  <strong>~150 kcal/bar</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>1½ cups oats</li>
+            <li>1 cup dates</li>
+            <li>½ cup almond butter</li>
+            <li>Chia seeds</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Blend dates</li>
+            <li>Mix with rest</li>
+            <li>Press & chill</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> No sugar, high fiber</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 11 -->
+  <div class="modal fade" id="recipeModal11" tabindex="-1" aria-labelledby="recipeModal11Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal11Label">Fresh Fruit Skewers</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/Fresh-Fruit-Skewers.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 10 min  |  <strong>Serves:</strong> 4  |  <strong>~120 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>Strawberries, grapes</li>
+            <li>Pineapple, kiwi</li>
+            <li>Skewers</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Cut fruit</li>
+            <li>Thread on skewers</li>
+            <li>Serve fresh</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> Pure vitamins, refreshing</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 12 -->
+  <div class="modal fade" id="recipeModal12" tabindex="-1" aria-labelledby="recipeModal12Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal12Label">Yogurt & Mixed Berries</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/Yogurt-&-Mixed-Berries.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 5 min  |  <strong>Serves:</strong> 2  |  <strong>~190 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>1½ cups Greek yogurt</li>
+            <li>1 cup mixed berries</li>
+            <li>Honey (optional)</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Put yogurt in bowls</li>
+            <li>Top with berries</li>
+            <li>Drizzle honey</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> High protein, antioxidants</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 13 -->
+  <div class="modal fade" id="recipeModal13" tabindex="-1" aria-labelledby="recipeModal13Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal13Label">Celery with Peanut Butter</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/Celery-with-Peanut-Butter.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 5 min  |  <strong>Serves:</strong> 2  |  <strong>~130 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>4–6 celery stalks</li>
+            <li>3–4 tbsp peanut butter</li>
+            <li>Raisins (optional)</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Cut celery</li>
+            <li>Spread peanut butter</li>
+            <li>Add raisins if using</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> Low carb, crunchy</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 14 -->
+  <div class="modal fade" id="recipeModal14" tabindex="-1" aria-labelledby="recipeModal14Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal14Label">Baked Quinoa Bites</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/Baked-Quinoa-Bites.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 10 min + bake  |  <strong>Serves:</strong> 4  |  <strong>~170 kcal</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>1 cup cooked quinoa</li>
+            <li>1 egg</li>
+            <li>½ cup cheese</li>
+            <li>Spinach & spices</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Mix all</li>
+            <li>Spoon into muffin tin</li>
+            <li>Bake 18–22 min</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> Gluten-free protein</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 15 -->
+  <div class="modal fade" id="recipeModal15" tabindex="-1" aria-labelledby="recipeModal15Label">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="recipeModal15Label">Date & Nut Energy Balls</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <img src="/Images/Healthy Snacks/Date-&-Nut-Energy-Balls.JPG" class="img-fluid rounded" alt="">
+          <p class="mb-2"><strong>Prep:</strong> 10 min  |  <strong>Serves:</strong> 15  |  <strong>~140 kcal/ball</strong></p>
+          <h6>Ingredients</h6>
+          <ul class="mb-2">
+            <li>1 cup dates</li>
+            <li>1 cup mixed nuts</li>
+            <li>Cocoa (optional)</li>
+            <li>Coconut for coating</li>
+          </ul>
+          <h6>Steps</h6>
+          <ol class="mb-2">
+            <li>Blend dates & nuts</li>
+            <li>Roll into balls</li>
+            <li>Coat in coconut</li>
+          </ol>
+          <p class="small mb-0"><strong>Highlights:</strong> Natural sugar, tasty energy</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="orderModalLabel">Place Your Order</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="orderForm" class="row g-3">
+            <div class="col-12">
+              <label class="form-label fw-bold">Full Name</label>
+              <input type="text" class="form-control form-control-lg" placeholder="Your name" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold">Phone Number</label>
+              <input type="tel" class="form-control form-control-lg" placeholder="+92 3XX XXXXXXX" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold">Email (optional)</label>
+              <input type="email" class="form-control form-control-lg" placeholder="your@email.com">
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold">Delivery Address</label>
+              <textarea class="form-control form-control-lg" rows="3" placeholder="House #, Area, Karachi" required></textarea>
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-bold">Quantity</label>
+              <input type="number" class="form-control form-control-lg" min="1" value="1">
+            </div>
+            <div class="col-6">
+              <label class="form-label fw-bold">Snack</label>
+              <select class="form-select form-select-lg">
+                <option>Select item</option>
+                <option>No-Bake Energy Balls</option>
+                <option>Healthy Apple Nachos</option>
+                <option>Chia Seed Pudding</option>
+                <option>Greek Yogurt Parfait</option>
+                <option>Veggie Sticks + Hummus</option>
+                <option>Almond Butter Banana Bites</option>
+                <option>Spicy Roasted Chickpeas</option>
+                <option>Crispy Kale Chips</option>
+                <option>Homemade Trail Mix</option>
+                <option>Oat & Date Energy Bars</option>
+                <option>Fresh Fruit Skewers</option>
+                <option>Yogurt & Mixed Berries</option>
+                <option>Celery with Peanut Butter</option>
+                <option>Baked Quinoa Bites</option>
+                <option>Date & Nut Energy Balls</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold">Notes / Special Request</label>
+              <textarea class="form-control form-control-lg" rows="3" placeholder="Any message..."></textarea>
+            </div>
+            <div class="col-12 mt-4">
+              <button type="submit" class="btn btn-success btn-lg w-100">Submit Order</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © <span id="currentYear"></span> QuickSnacks – All rights reserved.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true, duration: 700 });
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    window.addEventListener('scroll', () => {
+      document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 100);
+    });
+
+    // Handle order form submission
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Your order has been submitted successfully! We will contact you soon via phone.');
+      const orderModal = bootstrap.Modal.getInstance(document.getElementById('orderModal'));
+      orderModal.hide();
+      // Optional: Reset form if needed
+      this.reset();
+    });
+  </script>
+</body>
+</html>

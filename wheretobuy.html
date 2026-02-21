@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Where to Buy – QuickSnacks | Best Ingredients in Karachi</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+   :root {
+      --primary: #e63946;
+      --secondary: #2a9d8f;
+      --light-bg: #fdfaf5;
+      --dark: #2d3436;
+      --gray: #636e72;
+      --shadow: 0 12px 40px rgba(0,0,0,0.12);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: black;
+      background: rgb(238, 199, 116);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+    }
+
+    .navbar {
+      transition: all 0.4s ease;
+      background: transparent !important;
+      padding: 1.2rem 0;
+    }
+
+    .navbar.scrolled {
+      background: black !important;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+      padding: 0.9rem 0;
+    }
+
+    .navbar-brand {
+      font-size: 1.9rem;
+      color: white !important;
+    }
+
+    .nav-link {
+      color: white !important;
+      font-weight: 500;
+      margin: 0 0.9rem;
+      transition: 0.3s;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--primary) !important;
+      transform: scale(1.08);
+    }
+
+    /* Dropdown improvements */
+    .dropdown-menu {
+      border-radius: 12px;
+      border: none;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+      margin-top: 10px;
+      background: white;
+    }
+
+    .dropdown-item {
+      padding: 10px 20px;
+      transition: all 0.2s;
+    }
+
+    .dropdown-item:hover {
+      background-color: #fdfaf5;
+      color: var(--primary);
+    }
+
+    .dropdown-divider {
+      margin: 6px 0;
+    }
+    .hero-wheretobuy {
+      min-height: 70vh;
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+                  url('https://images.unsplash.com/photo-1606857521015-7f9fcf423740?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover no-repeat fixed;
+      color: white;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(42,157,143,0.28), rgba(230,57,70,0.22));
+    }
+
+    .hero-wheretobuy h1 {
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 900;
+      text-shadow: 0 8px 25px rgba(0,0,0,0.7);
+    }
+
+    .lead {
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      max-width: 800px;
+      margin: 0 auto 2.5rem;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+    }
+
+    .btn-explore {
+      background: var(--primary);
+      border: none;
+      padding: 0.9rem 2.5rem;
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      font-weight: 600;
+      border-radius: 50px;
+      box-shadow: 0 10px 30px rgba(230,57,70,0.45);
+    }
+
+    .btn-explore:hover {
+      transform: translateY(-6px) scale(1.05);
+      background: #d00000;
+    }
+
+    .store-card {
+      border: none;
+      border-radius: 16px;
+      background: white;
+      box-shadow: var(--shadow);
+      transition: all 0.4s ease;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    .store-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 55px rgba(0,0,0,0.18);
+    }
+
+    .store-header {
+      background: linear-gradient(135deg, var(--secondary), #1e7a6e);
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .store-body {
+      padding: 1.5rem;
+    }
+
+    .store-map {
+      height: 200px;
+      border-radius: 0 0 16px 16px;
+      overflow: hidden;
+    }
+
+    .nearest-store {
+      border: 4px solid var(--primary);
+      box-shadow: 0 0 20px rgba(230,57,70,0.4);
+    }
+
+    .filter-group select, .filter-group button {
+      font-size: 1.1rem;
+      padding: 0.6rem 1.2rem;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #1e272e, #2f3640);
+      color: #dfe6e9;
+      padding: 6rem 0 3rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-wheretobuy { min-height: 60vh; }
+      .store-map { height: 180px; }
+      .filter-group { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+   <!-- Navbar with Categories Dropdown -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-fork-knife me-2"></i> QuickSnacks
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarMain">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+
+          <!-- Categories Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="categories.html" id="navbarCategories" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Categories
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="navbarCategories">
+              <li><a class="dropdown-item" href="/healthy-snacks.html">Healthy Snacks</a></li>
+              <li><a class="dropdown-item" href="/kids-snacks.html">Snacks for Kids</a></li>
+              <li><a class="dropdown-item" href="/easy-stomach.html">Easy on Stomach Snacks</a></li>
+              <li><a class="dropdown-item" href="/smothies.html">Smoothies</a></li>
+              <li><a class="dropdown-item" href="/party-snacks.html">Party Snacks</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item fw-bold text-danger" href="categories.html">View All Categories →</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link  active" href="wheretobuy.html">Where to Buy</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <form id="searchForm" class="d-flex ms-3 position-relative" role="search">
+          <input id="searchInput" class="form-control me-2 rounded-pill px-4 py-2" type="search" placeholder="Search recipes (banana, oats, chicken...)" aria-label="Search">
+          <button class="btn btn-outline-light rounded-pill px-3" type="submit"><i class="bi bi-search"></i></button>
+
+          <div id="searchSuggestions" class="list-group shadow"></div>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-wheretobuy text-center" data-aos="fade" data-aos-duration="1200">
+    <div class="container">
+      <h1 data-aos="fade-up" data-aos-delay="300">Where to Buy Ingredients</h1>
+      <p class="lead mb-5" data-aos="fade-up" data-aos-delay="500">
+        Find fresh, organic & healthy ingredients for your QuickSnacks recipes at the best stores in Karachi
+      </p>
+      <a href="#stores-list" class="btn btn-explore text-white" data-aos="zoom-in" data-aos-delay="700">
+        Find Stores Near You
+      </a>
+    </div>
+  </section>
+
+  <!-- Where to Buy Section -->
+  <section class="py-5" id="stores-list">
+    <div class="container">
+      <h2 class="text-center section-title mb-4" data-aos="fade-up">Top Stores in Karachi</h2>
+      <p class="text-center lead text-muted mb-5" data-aos="fade-up" data-aos-delay="150">
+        Filter by area or use your location to find the nearest store with fresh produce, nuts, oats, yogurt & more.
+      </p>
+
+      <!-- Filter & Geolocation -->
+      <div class="filter-group d-flex justify-content-center flex-wrap gap-3 mb-5" data-aos="fade-up" data-aos-delay="200">
+        <select id="areaFilter" class="form-select w-auto">
+          <option value="">All Areas</option>
+          <option value="gulshan">Gulshan-e-Iqbal</option>
+          <option value="clifton">Clifton / DHA</option>
+          <option value="nazimabad">North Nazimabad</option>
+          <option value="pechs">PECHS / Tariq Road</option>
+          <option value="johar">Gulistan-e-Johar</option>
+        </select>
+
+        <button id="nearestBtn" class="btn btn-outline-primary px-4">
+          <i class="bi bi-geo-alt me-2"></i> Find Nearest Store
+        </button>
+      </div>
+
+      <!-- Status Messages -->
+      <div id="locationStatus" class="text-center mb-4 fw-bold" style="min-height: 1.5rem;"></div>
+
+      <!-- Stores Grid -->
+      <div class="row g-4" id="storesRow">
+
+        <!-- Store 1 -->
+        <div class="col-md-6 col-lg-4 store-col" data-area="gulshan" data-lat="24.9228" data-lng="67.0926">
+          <div class="store-card h-100">
+            <div class="store-header">
+              <h4>Imtiaz Super Market</h4>
+              <small>Gulshan Branch</small>
+            </div>
+            <div class="store-body">
+              <ul class="list-unstyled mb-3">
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Fresh fruits, vegetables, oats, nuts, honey</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Affordable prices & wide variety</li>
+              </ul>
+              <div class="d-flex gap-2 mb-3">
+                <a href="https://imtiaz.com.pk/" target="_blank" class="btn btn-outline-primary flex-fill">Online Shop</a>
+                <a href="https://maps.google.com/?q=Imtiaz+Super+Market+Gulshan+Karachi" target="_blank" class="btn btn-outline-secondary flex-fill">Directions</a>
+              </div>
+              <div class="store-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.704!2d67.0926!3d24.9228!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33f!2sImtiaz%20Super%20Market%20Gulshan!5e0!3m2!1sen!2s!4v1" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Store 2 -->
+        <div class="col-md-6 col-lg-4 store-col" data-area="clifton" data-lat="24.8133" data-lng="67.0401">
+          <div class="store-card h-100">
+            <div class="store-header">
+              <h4>Al-Fatah</h4>
+              <small>Clifton Branch</small>
+            </div>
+            <div class="store-body">
+              <ul class="list-unstyled mb-3">
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Organic fruits, Greek yogurt, chia seeds</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Imported & premium healthy items</li>
+              </ul>
+              <div class="d-flex gap-2 mb-3">
+                <a href="https://alfatah.pk/" target="_blank" class="btn btn-outline-primary flex-fill">Online Shop</a>
+                <a href="https://maps.google.com/?q=Al-Fatah+Clifton+Karachi" target="_blank" class="btn btn-outline-secondary flex-fill">Directions</a>
+              </div>
+              <div class="store-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.704!2d67.0401!3d24.8133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33f!2sAl-Fatah%20Clifton!5e0!3m2!1sen!2s!4v1" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Store 3 -->
+        <div class="col-md-6 col-lg-4 store-col" data-area="nazimabad" data-lat="24.9370" data-lng="67.0400">
+          <div class="store-card h-100">
+            <div class="store-header">
+              <h4>Chase Up</h4>
+              <small>North Nazimabad Branch</small>
+            </div>
+            <div class="store-body">
+              <ul class="list-unstyled mb-3">
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Healthy snacks, nut butters, granola</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Wide range & good deals</li>
+              </ul>
+              <div class="d-flex gap-2 mb-3">
+                <a href="https://chaseup.com.pk/" target="_blank" class="btn btn-outline-primary flex-fill">Online Shop</a>
+                <a href="https://maps.google.com/?q=Chase+Up+North+Nazimabad+Karachi" target="_blank" class="btn btn-outline-secondary flex-fill">Directions</a>
+              </div>
+              <div class="store-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.704!2d67.0400!3d24.9370!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33f!2sChase%20Up%20North%20Nazimabad!5e0!3m2!1sen!2s!4v1" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Store 4 -->
+        <div class="col-md-6 col-lg-4 store-col" data-area="pechs" data-lat="24.8725" data-lng="67.0583">
+          <div class="store-card h-100">
+            <div class="store-header">
+              <h4>Naheed Supermarket</h4>
+              <small>PECHS Branch</small>
+            </div>
+            <div class="store-body">
+              <ul class="list-unstyled mb-3">
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Imported nuts, seeds, yogurt, fruits</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Premium & organic options</li>
+              </ul>
+              <div class="d-flex gap-2 mb-3">
+                <a href="https://naheed.pk/" target="_blank" class="btn btn-outline-primary flex-fill">Online Shop</a>
+                <a href="https://maps.google.com/?q=Naheed+Supermarket+PECHS+Karachi" target="_blank" class="btn btn-outline-secondary flex-fill">Directions</a>
+              </div>
+              <div class="store-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.704!2d67.0583!3d24.8725!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33f!2sNaheed%20Supermarket%20PECHS!5e0!3m2!1sen!2s!4v1" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Store 5 -->
+        <div class="col-md-6 col-lg-4 store-col" data-area="johar" data-lat="24.9031" data-lng="67.1052">
+          <div class="store-card h-100">
+            <div class="store-header">
+              <h4>Metro Cash & Carry</h4>
+              <small>Gulistan-e-Johar Branch</small>
+            </div>
+            <div class="store-body">
+              <ul class="list-unstyled mb-3">
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Bulk oats, nuts, fruits & healthy items</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Wholesale prices</li>
+              </ul>
+              <div class="d-flex gap-2 mb-3">
+                <a href="https://metro.pk/" target="_blank" class="btn btn-outline-primary flex-fill">Online Shop</a>
+                <a href="https://maps.google.com/?q=Metro+Cash+Carry+Gulistan-e-Johar+Karachi" target="_blank" class="btn btn-outline-secondary flex-fill">Directions</a>
+              </div>
+              <div class="store-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.704!2d67.1052!3d24.9031!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33f!2sMetro%20Cash%20%26%20Carry%20Johar!5e0!3m2!1sen!2s!4v1" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Store 6 -->
+        <div class="col-md-6 col-lg-4 store-col" data-area="clifton" data-lat="24.8022" data-lng="67.0305">
+          <div class="store-card h-100">
+            <div class="store-header">
+              <h4>Hyperstar (Carrefour)</h4>
+              <small>Dolmen Mall Clifton</small>
+            </div>
+            <div class="store-body">
+              <ul class="list-unstyled mb-3">
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Imported superfoods, yogurt, chia</li>
+                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Premium & organic section</li>
+              </ul>
+              <div class="d-flex gap-2 mb-3">
+                <a href="https://carrefour.pk/" target="_blank" class="btn btn-outline-primary flex-fill">Online Shop</a>
+                <a href="https://maps.google.com/?q=Hyperstar+Clifton+Karachi" target="_blank" class="btn btn-outline-secondary flex-fill">Directions</a>
+              </div>
+              <div class="store-map">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.704!2d67.0305!3d24.8022!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33f!2sHyperstar%20Clifton!5e0!3m2!1sen!2s!4v1" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer data-aos="fade-up" data-aos-duration="1000">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a href="index.html" class="d-flex align-items-center mb-3 text-white text-decoration-none">
+            <i class="bi bi-fork-knife fs-3 me-2" style="color:var(--primary)"></i>
+            <span class="fs-4 fw-bold">QuickSnacks</span>
+          </a>
+          <p class="text-white-50">Quick, healthy & delicious snacks for busy days, happy kids, and happy tummies.</p>
+        </div>
+
+        <div class="col-lg-2">
+          <h5>Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="text-white-50 text-decoration-none">Home</a></li>
+            <li><a href="categories.html" class="text-white-50 text-decoration-none">Categories</a></li>
+            <li><a href="gallery.html" class="text-white-50 text-decoration-none">Gallery</a></li>
+            <li><a href="reviews.html" class="text-white-50 text-decoration-none">Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Newsletter</h5>
+          <p class="text-white-50 mb-3">Get new healthy snack ideas every week.</p>
+          <form>
+            <div class="input-group">
+              <input type="email" class="form-control rounded-pill-start" placeholder="Your email">
+              <button class="btn btn-primary rounded-pill-end px-4" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Contact</h5>
+          <ul class="list-unstyled text-white-50">
+            <li><i class="bi bi-envelope-fill me-2" style="color:var(--primary)"></i> support@quicksnacks.com</li>
+            <li><i class="bi bi-telephone-fill me-2" style="color:var(--primary)"></i> +92 315 2396069</li>
+            <li><i class="bi bi-geo-alt-fill me-2" style="color:var(--primary)"></i> Karachi, Pakistan</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-center mt-5 pt-5 border-top border-secondary">
+        <small>© <span id="currentYear"></span> QuickSnacks — All rights reserved.</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    AOS.init({ once: true, duration: 800 });
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Navbar scroll
+    window.addEventListener('scroll', () => {
+      document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // ────────────────────────────────────────────────
+    // Area Filter
+    // ────────────────────────────────────────────────
+    const areaFilter = document.getElementById('areaFilter');
+    const storeCols = document.querySelectorAll('.store-col');
+
+    areaFilter.addEventListener('change', function() {
+      const selected = this.value;
+      storeCols.forEach(col => {
+        col.style.display = (selected === '' || col.dataset.area === selected) ? 'block' : 'none';
+      });
+    });
+
+    // ────────────────────────────────────────────────
+    // Find Nearest Store using Geolocation + Haversine
+    // ────────────────────────────────────────────────
+    const nearestBtn = document.getElementById('nearestBtn');
+    const locationStatus = document.getElementById('locationStatus');
+
+    nearestBtn.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        locationStatus.innerHTML = '<span class="text-danger">Geolocation not supported in your browser.</span>';
+        return;
+      }
+
+      locationStatus.innerHTML = '<span class="text-primary">Getting your location...</span>';
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const userLat = position.coords.latitude;
+          const userLng = position.coords.longitude;
+          locationStatus.innerHTML = `<span class="text-success">Your approximate location: ${userLat.toFixed(4)}, ${userLng.toFixed(4)}</span>`;
+
+          let nearest = null;
+          let minDist = Infinity;
+
+          storeCols.forEach(col => {
+            col.classList.remove('nearest-store');
+            const storeLat = parseFloat(col.dataset.lat);
+            const storeLng = parseFloat(col.dataset.lng);
+
+            const dist = haversine(userLat, userLng, storeLat, storeLng);
+
+            if (dist < minDist) {
+              minDist = dist;
+              nearest = col;
+            }
+          });
+
+          if (nearest) {
+            nearest.classList.add('nearest-store');
+            nearest.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        },
+        (err) => {
+          let msg = 'Unable to get location.';
+          if (err.code === 1) msg = 'Location access denied. Please enable it in browser settings.';
+          locationStatus.innerHTML = `<span class="text-danger">${msg}</span>`;
+        },
+        { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
+      );
+    });
+
+    // Haversine distance (km)
+    function haversine(lat1, lon1, lat2, lon2) {
+      const R = 6371; // Earth radius in km
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon/2) * Math.sin(dLon/2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      return R * c;
+    }
+  </script>
+</body>
+</html>
